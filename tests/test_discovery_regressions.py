@@ -144,6 +144,7 @@ class DiscoveryRegressions(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d, mock.patch.object(runner,'fetch_source',side_effect=fake):
    runner.execute(config,manifest,{'models':[]},pathlib.Path(d)/'captures')
   xai=[s for s in config['sources'] if s['vendor']=='xAI'];self.assertEqual(len(xai),2)
+  self.assertTrue(all(s['url'].startswith('https://docs.grok.com/') for s in xai))
   for s in config['sources']:
    self.assertEqual('docs.grok.com' in seen[s['url']],s['vendor']=='xAI',s['id'])
 
