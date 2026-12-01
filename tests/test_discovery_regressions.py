@@ -113,4 +113,38 @@ class DiscoveryRegressions(unittest.TestCase):
  def test_runner_wrong_scope_version_fails_before_fetch(self):
   with self.assertRaises(ValueError):runner.validate_sources({'version':1,'adapter_version':runner.ADAPTER_VERSION,'scope_manifest_sha256':'wrong'},json.loads(c.DEFAULT_SCOPES.read_text()))
 
+ def _scope_hosts(self,vendor,channel):
+  manifest=json.loads(c.DEFAULT_SCOPES.read_text())
+  return {h for s in manifest['scopes'] if (s['vendor'],s['channel'])==(vendor,channel) for h in s['official_hosts']}
+ def _redirect(self,hosts,src,target):
+  import urllib.request
+  handler=runner.LimitedPublicRedirect(hosts);req=urllib.request.Request(src)
+  return handler.redirect_request(req,None,301,'Moved Permanently',{'Location':target},target)
+ def test_xai_docs_successor_host_redirect_is_allowlisted(self):
+  # docs.x.ai now 301-redirects to docs.grok.com; only that official successor is added.
+  for channel in ('pay_as_you_go','subscription'):
+   hosts=self._scope_hosts('xAI',channel);self.assertEqual(hosts,{'docs.x.ai','docs.grok.com'})
+   for path in ('/developers/models.md','/developers/pricing'):
+    followed=self._redirect(hosts,'https://docs.x.ai'+path,'https://docs.grok.com'+path)
+    self.assertEqual(followed.full_url,'https://docs.grok.com'+path)
+ def test_other_redirects_are_still_refused(self):
+  hosts=self._scope_hosts('xAI','pay_as_you_go')
+  for target in ('https://grok.com/developers/models.md','https://x.ai/api','https://docs.grok.com.evil.invalid/x',
+                 'https://evil.invalid/developers/models.md','http://docs.grok.com/developers/models.md',
+                 'https://user:pw@docs.grok.com/developers/models.md'):
+   with self.assertRaisesRegex(ValueError,'off-allowlist redirect'):self._redirect(hosts,'https://docs.x.ai/developers/models.md',target)
+  # The successor host is scoped to xAI only; other vendors still refuse it.
+  for vendor,channel in (('OpenAI','pay_as_you_go'),('Anthropic','pay_as_you_go')):
+   other=self._scope_hosts(vendor,channel);self.assertNotIn('docs.grok.com',other);self.assertTrue(other)
+   with self.assertRaisesRegex(ValueError,'off-allowlist redirect'):self._redirect(other,'https://'+sorted(other)[0]+'/x','https://docs.grok.com/developers/models.md')
+ def test_runner_passes_xai_successor_host_only_to_xai_sources(self):
+  config=json.loads((ROOT/'data/discovery-sources.json').read_text());manifest=json.loads(c.DEFAULT_SCOPES.read_text())
+  seen={}
+  def fake(source,hosts):seen[source['url']]=set(hosts);raise TimeoutError('fixture: no network')
+  with tempfile.TemporaryDirectory() as d, mock.patch.object(runner,'fetch_source',side_effect=fake):
+   runner.execute(config,manifest,{'models':[]},pathlib.Path(d)/'captures')
+  xai=[s for s in config['sources'] if s['vendor']=='xAI'];self.assertEqual(len(xai),2)
+  for s in config['sources']:
+   self.assertEqual('docs.grok.com' in seen[s['url']],s['vendor']=='xAI',s['id'])
+
 if __name__=='__main__':unittest.main()
