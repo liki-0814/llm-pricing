@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-11-06",
+    "updated_at": "2026-12-01",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "fe1fe30b0dd993757c1321c31dd7ff2fc56d9fe2c347c3ec3fe6a638b2b64f6c"
+    "data_version": "bd0ca6030ffcd9873cfc36471ce2f3b8ff81a3574f6741826c8a478f641f23dc"
   },
   "data": {
     "id": "claude-opus-4.8",
@@ -50,8 +50,8 @@
     "context_length_label": "1M",
     "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
     "extra_sources": [],
-    "last_updated": "2026-10-11",
-    "notes": "缓存写入价为 5 分钟 TTL；1 小时 TTL 写入 $10。Batch API 5 折。Fast 模式（研究预览）输入 $10 / 输出 $50。",
+    "last_updated": "2026-12-01",
+    "notes": "缓存写入价为 5 分钟 TTL；1 小时 TTL 写入 $10。Batch API 5 折。截至 2026-12-01，官方 Fast 模式的可用性列表和价表已不再包含 Claude Opus 4.8（官方现列 Fable 5.2、Mythos 5.2、Opus 5.5、Opus 5），本条不再记录 Fast 档。",
     "reasoning_effort": {
       "supported": true,
       "levels": [
@@ -102,27 +102,6 @@
           "explicit_read": 0.5,
           "explicit_write": 0.5,
           "explicit_write_1h": 0.5,
-          "explicit_write_12h": null,
-          "storage_per_1M_tokens_hour": null
-        },
-        "pricing": {},
-        "sources": [
-          "https://platform.claude.com/docs/en/about-claude/pricing"
-        ]
-      },
-      {
-        "name": "fast",
-        "multiplier": 2.0,
-        "note": "Fast mode（研究预览，仅 Claude API 一方）：输入 $10 / 输出 $50，约 2×；全上下文窗口适用，不可与 Batch 同用。",
-        "multipliers": {
-          "input": 2.0,
-          "output": 2.0,
-          "cached_input": 2.0,
-          "cache_write": 2.0,
-          "implicit_read": 2.0,
-          "explicit_read": 2.0,
-          "explicit_write": 2.0,
-          "explicit_write_1h": 2.0,
           "explicit_write_12h": null,
           "storage_per_1M_tokens_hour": null
         },

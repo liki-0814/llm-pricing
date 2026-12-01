@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-11-06",
+    "updated_at": "2026-12-01",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "fe1fe30b0dd993757c1321c31dd7ff2fc56d9fe2c347c3ec3fe6a638b2b64f6c",
+    "data_version": "bd0ca6030ffcd9873cfc36471ce2f3b8ff81a3574f6741826c8a478f641f23dc",
     "count": 71,
     "modality_counts": {
       "text": 50,
@@ -307,8 +307,8 @@
         "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
         "https://developers.openai.com/api/docs/guides/prompt-caching"
       ],
-      "last_updated": "2026-10-21",
-      "notes": "表中为短上下文（≤272K 输入）标准价；长上下文（>272K）：输入 $8.0、缓存读取 $0.8、缓存写入 $10.0、输出 $30.0。Batch/Flex 约为标准价 50%，Fast 模式约 2 倍。数据驻留端点加收 10%。官方注明 GPT-5.6 Sol 促销价至少持续到 2026-11-21。 上下文窗口 1,050,000 tokens（最大输出 128K），来自 OpenAI 模型页。 Responses API 可选 12 小时缓存 TTL：缓存写入 $10.0（长上下文 $20.0），即输入价 ×2.5；默认 30 分钟 TTL 写入价见 cache_write。",
+      "last_updated": "2026-11-30",
+      "notes": "表中为短上下文（≤272K 输入）标准价；长上下文（>272K）：输入 $8.0、缓存读取 $0.8、缓存写入 $10.0、输出 $30.0。Batch/Flex 约为标准价 50%，Fast 模式约 2 倍。数据驻留端点加收 10%。官方写明 GPT-5.6 Sol 促销价 available until November 30, 2026（官方未给时刻和时区）。2026-12-01 复核：该日期已过，官方模型页与 pricing.md 仍列 $4 / $0.4 / $20；到期后的非促销价官方未公布（待核实），不视为已改价。 上下文窗口 1,050,000 tokens（最大输出 128K），来自 OpenAI 模型页。 Responses API 可选 12 小时缓存 TTL：缓存写入 $10.0（长上下文 $20.0），即输入价 ×2.5；默认 30 分钟 TTL 写入价见 cache_write。",
       "reasoning_effort": {
         "supported": true,
         "levels": [
@@ -463,12 +463,12 @@
         {
           "kind": "promotion",
           "effective_from": null,
-          "effective_until": "2026-11-21",
+          "effective_until": "2026-11-30",
           "input": 4.0,
           "output": 20.0,
           "cached_input": 0.4,
           "cache_write": 5.0,
-          "note": "GPT-5.6 Sol 促销价（输入 $4 / 输出 $20，较此前降 20% / 33%）官方称“至少持续到 2026-11-21”；到期后价格官方未公布（待核实）。",
+          "note": "GPT-5.6 Sol 促销价（输入 $4 / 输出 $20，较此前降 20% / 33%）：官方写明 promotional pricing is available until November 30, 2026（官方未给时刻和时区）。2026-12-01 复核时该日期已过，官方模型页与 pricing.md 仍列 $4 / $0.4 / $20；到期后价格官方未公布（待核实）。",
           "multiplier": null,
           "cache_pricing": {},
           "sources": [
@@ -3005,8 +3005,8 @@
       "context_length_label": "1M",
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "extra_sources": [],
-      "last_updated": "2026-10-11",
-      "notes": "缓存写入价为 5 分钟 TTL；1 小时 TTL 写入 $10。Batch API 5 折。Fast 模式（研究预览）输入 $10 / 输出 $50。",
+      "last_updated": "2026-12-01",
+      "notes": "缓存写入价为 5 分钟 TTL；1 小时 TTL 写入 $10。Batch API 5 折。截至 2026-12-01，官方 Fast 模式的可用性列表和价表已不再包含 Claude Opus 4.8（官方现列 Fable 5.2、Mythos 5.2、Opus 5.5、Opus 5），本条不再记录 Fast 档。",
       "reasoning_effort": {
         "supported": true,
         "levels": [
@@ -3057,27 +3057,6 @@
             "explicit_read": 0.5,
             "explicit_write": 0.5,
             "explicit_write_1h": 0.5,
-            "explicit_write_12h": null,
-            "storage_per_1M_tokens_hour": null
-          },
-          "pricing": {},
-          "sources": [
-            "https://platform.claude.com/docs/en/about-claude/pricing"
-          ]
-        },
-        {
-          "name": "fast",
-          "multiplier": 2.0,
-          "note": "Fast mode（研究预览，仅 Claude API 一方）：输入 $10 / 输出 $50，约 2×；全上下文窗口适用，不可与 Batch 同用。",
-          "multipliers": {
-            "input": 2.0,
-            "output": 2.0,
-            "cached_input": 2.0,
-            "cache_write": 2.0,
-            "implicit_read": 2.0,
-            "explicit_read": 2.0,
-            "explicit_write": 2.0,
-            "explicit_write_1h": 2.0,
             "explicit_write_12h": null,
             "storage_per_1M_tokens_hour": null
           },
