@@ -5,7 +5,7 @@
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "bd0ca6030ffcd9873cfc36471ce2f3b8ff81a3574f6741826c8a478f641f23dc",
+    "data_version": "80e207559554dc709b0758d3f1511d46653a8433f44ce6ca8acb8feb51549a40",
     "count": 8
   },
   "vendor": {
@@ -44,9 +44,9 @@
       "currency": "USD",
       "unit": "per_1M_tokens",
       "pricing": {
-        "input": 2.0,
-        "output": 10.0,
-        "cached_input": 0.1,
+        "input": 4.0,
+        "output": 20.0,
+        "cached_input": 0.2,
         "cache_write": null
       },
       "pricing_status": {
@@ -84,8 +84,8 @@
         "https://ai.google.dev/gemini-api/docs/thinking",
         "https://ai.google.dev/gemini-api/docs/changelog"
       ],
-      "last_updated": "2026-10-19",
-      "notes": "Standard 付费档（2026-10-13 GA，Stable）；不提供免费档。仅支持隐式缓存（提示 ≥4,096 tokens 自动启用，命中价为输入价 5%），不支持显式缓存，故无缓存写入价与存储费。无长上下文分档。Batch/Flex 为标准价 50%（含缓存），Priority 为 1.8×。注意：该价格仅到 2026-11-30；2026-12-01 起输入 $4.00、输出 $20.00、缓存 $0.20（Batch/Flex/Priority 同比例上调）。",
+      "last_updated": "2026-12-01",
+      "notes": "Standard 付费档（2026-10-13 GA，Stable）；不提供免费档。仅支持隐式缓存（提示 ≥4,096 tokens 自动启用，命中价为输入价 5%），不支持显式缓存，故无缓存写入价与存储费。无长上下文分档。Batch/Flex 为标准价 50%（含缓存），Priority 为 1.8×。介绍价输入 $2.00 / 输出 $10.00 / 缓存 $0.10 适用至 2026-11-30。2026-12-02 复核：AI Studio 定价页 Standard 现只列输入 $4.00、输出 $20.00、缓存 $0.20（仍无长上下文分档）；Batch/Flex $2.00 / $10.00 / $0.10，Priority $7.20 / $36.00 / $0.36。已将基础价落成现价，并移除已于 2026-12-01 生效的 scheduled_increase 排期（该排期与现基础价相同）。官方还列有邀请制 Contributor 档（$2.00 / $10.00 / $0.10），本条未新增该档。",
       "reasoning_effort": {
         "supported": true,
         "levels": [
@@ -124,7 +124,7 @@
         {
           "name": "batch",
           "multiplier": 0.5,
-          "note": "Batch API：官方定价页逐项列出，输入 $1.00、输出 $5.00、缓存 $0.05，均为标准价 50%。",
+          "note": "Batch API：官方定价页逐项列出，输入 $2.00、输出 $10.00、缓存 $0.10，均为标准价 50%。",
           "multipliers": {
             "input": 0.5,
             "output": 0.5,
@@ -145,7 +145,7 @@
         {
           "name": "flex",
           "multiplier": 0.5,
-          "note": "Flex 推理：官方定价页逐项列出，输入 $1.00、输出 $5.00、缓存 $0.05，均为标准价 50%。",
+          "note": "Flex 推理：官方定价页逐项列出，输入 $2.00、输出 $10.00、缓存 $0.10，均为标准价 50%。",
           "multipliers": {
             "input": 0.5,
             "output": 0.5,
@@ -166,7 +166,7 @@
         {
           "name": "priority",
           "multiplier": 1.8,
-          "note": "Priority 推理：官方定价页逐项列出，输入 $3.60、输出 $18.00、缓存 $0.18，均为标准价 1.8×。",
+          "note": "Priority 推理：官方定价页逐项列出，输入 $7.20、输出 $36.00、缓存 $0.36，均为标准价 1.8×。",
           "multipliers": {
             "input": 1.8,
             "output": 1.8,
@@ -186,34 +186,15 @@
         }
       ],
       "cache_pricing": {
-        "implicit_read": 0.1,
+        "implicit_read": 0.2,
         "explicit_read": null,
         "explicit_write": null,
         "explicit_write_1h": null,
         "explicit_write_12h": null,
         "storage_per_1M_tokens_hour": null,
-        "note": "仅隐式缓存：命中价 $0.10（2026-12-01 起 $0.20），即 pricing.cached_input；官方明确不支持显式缓存，故无显式读写价，也未列缓存存储费。"
+        "note": "仅隐式缓存：命中价 $0.20，即 pricing.cached_input；官方明确不支持显式缓存，故无显式读写价，也未列缓存存储费。"
       },
-      "price_schedule": [
-        {
-          "kind": "scheduled_increase",
-          "effective_from": "2026-12-01",
-          "effective_until": null,
-          "input": 4.0,
-          "output": 20.0,
-          "cached_input": 0.2,
-          "cache_write": null,
-          "note": "官方：当前介绍价仅到 2026-11-30；2026-12-01 起 Standard 输入 $4.00、输出 $20.00、缓存 $0.20；Batch/Flex（$2.00/$10.00/$0.10）与 Priority（$7.20/$36.00/$0.36）同比例上调。",
-          "multiplier": null,
-          "cache_pricing": {
-            "implicit_read": 0.2
-          },
-          "sources": [
-            "https://ai.google.dev/gemini-api/docs/pricing",
-            "https://ai.google.dev/gemini-api/docs/latest-model"
-          ]
-        }
-      ],
+      "price_schedule": [],
       "unverified_fields": [
         "reasoning_effort.can_disable"
       ],
