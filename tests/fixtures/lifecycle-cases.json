@@ -1,0 +1,135 @@
+[
+  {
+    "name": "date-only-before-cutoff",
+    "lifecycle": {
+      "status": "scheduled",
+      "retired_at": null,
+      "retirement_date": "2026-12-15",
+      "timezone": null,
+      "precision": "date",
+      "original_text": "Effective December 15, 2026, API requests will automatically route to gemini-4-carbon",
+      "scope": "endpoint",
+      "routes_to": "fixture-route-target",
+      "conflict": false,
+      "note": "Fixture: date-only scheduled retirement, refuse at UTC+14 midnight.",
+      "sources": [
+        "https://example.org/official-deprecation"
+      ]
+    },
+    "at": "2026-12-14T09:59:59.999Z",
+    "status": "scheduled",
+    "estimable": true
+  },
+  {
+    "name": "date-only-at-cutoff",
+    "lifecycle": {
+      "status": "scheduled",
+      "retired_at": null,
+      "retirement_date": "2026-12-15",
+      "timezone": null,
+      "precision": "date",
+      "original_text": "Effective December 15, 2026, API requests will automatically route to gemini-4-carbon",
+      "scope": "endpoint",
+      "routes_to": "fixture-route-target",
+      "conflict": false,
+      "note": "Fixture: date-only scheduled retirement, refuse at UTC+14 midnight.",
+      "sources": [
+        "https://example.org/official-deprecation"
+      ]
+    },
+    "at": "2026-12-14T10:00:00Z",
+    "status": "retired",
+    "estimable": false
+  },
+  {
+    "name": "date-only-plus14-equals-cutoff",
+    "lifecycle": {
+      "status": "scheduled",
+      "retired_at": null,
+      "retirement_date": "2026-12-15",
+      "timezone": null,
+      "precision": "date",
+      "original_text": "Effective December 15, 2026, API requests will automatically route to gemini-4-carbon",
+      "scope": "endpoint",
+      "routes_to": "fixture-route-target",
+      "conflict": false,
+      "note": "Fixture: date-only scheduled retirement, refuse at UTC+14 midnight.",
+      "sources": [
+        "https://example.org/official-deprecation"
+      ]
+    },
+    "at": "2026-12-15T00:00:00+14:00",
+    "status": "retired",
+    "estimable": false
+  },
+  {
+    "name": "date-only-calendar-14-still-estimable",
+    "lifecycle": {
+      "status": "scheduled",
+      "retired_at": null,
+      "retirement_date": "2026-12-15",
+      "timezone": null,
+      "precision": "date",
+      "original_text": "Effective December 15, 2026, API requests will automatically route to gemini-4-carbon",
+      "scope": "endpoint",
+      "routes_to": "fixture-route-target",
+      "conflict": false,
+      "note": "Fixture: date-only scheduled retirement, refuse at UTC+14 midnight.",
+      "sources": [
+        "https://example.org/official-deprecation"
+      ]
+    },
+    "at": "2026-12-14T00:00:00.000Z",
+    "status": "scheduled",
+    "estimable": true
+  },
+  {
+    "name": "pending-confirmation-stays-estimable",
+    "lifecycle": {
+      "status": "pending_confirmation",
+      "retired_at": null,
+      "retirement_date": "2026-12-15",
+      "timezone": null,
+      "precision": "date",
+      "original_text": "Fixture pending date-only announcement",
+      "scope": "endpoint",
+      "routes_to": null,
+      "conflict": false,
+      "note": "Fixture pending confirmation remains estimable.",
+      "sources": [
+        "https://example.org/official-deprecation"
+      ]
+    },
+    "at": "2027-01-01T00:00:00Z",
+    "status": "pending_confirmation",
+    "estimable": true
+  },
+  {
+    "name": "exact-retired-at-cutoff",
+    "lifecycle": {
+      "status": "scheduled",
+      "retired_at": "2026-12-01T12:00:00+08:00",
+      "retirement_date": "2026-12-01",
+      "timezone": "Asia/Shanghai",
+      "precision": "instant",
+      "original_text": "Fixture: retires at 2026-12-01 12:00 Beijing",
+      "scope": "endpoint",
+      "routes_to": null,
+      "conflict": false,
+      "note": "Fixture official exact retirement",
+      "sources": [
+        "https://example.org/official-retirement"
+      ]
+    },
+    "at": "2026-12-01T04:00:00Z",
+    "status": "retired",
+    "estimable": false
+  },
+  {
+    "name": "no-lifecycle-active",
+    "lifecycle": null,
+    "at": "2026-12-16T00:00:00Z",
+    "status": "active",
+    "estimable": true
+  }
+]

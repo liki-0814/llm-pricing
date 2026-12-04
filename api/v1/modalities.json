@@ -1,18 +1,18 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-02",
+    "updated_at": "2026-12-04",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "e0bc3d9ea1727a07f23626d11e428b0531e3675a238306e83f77b9dd1344e059",
+    "data_version": "aac193eee2693da289a625841f09f1a9324fb46d5cf2a1ed157eca9b7ee5b7b0",
     "count": 3
   },
   "data": [
     {
       "name": "text",
       "label": "文本生成（token 计价）",
-      "model_count": 50,
+      "model_count": 52,
       "model_ids": [
         "deepseek-flash",
         "deepseek-v4-pro",
@@ -38,6 +38,7 @@
         "claude-sonnet-5",
         "claude-sonnet-4.6",
         "claude-haiku-5.5",
+        "glm-5.4",
         "glm-5.3",
         "glm-5.3-flash",
         "glm-5.3-flashx",
@@ -59,6 +60,7 @@
         "gemini-3.8-flash",
         "gemini-3.5-flash-lite",
         "gemini-3.1-pro-preview",
+        "minimax-m4",
         "minimax-m3",
         "minimax-m3.1-flash",
         "kimi-for-coding",

@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-02",
+    "updated_at": "2026-12-04",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "e0bc3d9ea1727a07f23626d11e428b0531e3675a238306e83f77b9dd1344e059",
+    "data_version": "aac193eee2693da289a625841f09f1a9324fb46d5cf2a1ed157eca9b7ee5b7b0",
     "count": 8
   },
   "vendor": {
@@ -82,7 +82,8 @@
         "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
         "https://ai.google.dev/gemini-api/docs/latest-model",
         "https://ai.google.dev/gemini-api/docs/thinking",
-        "https://ai.google.dev/gemini-api/docs/changelog"
+        "https://ai.google.dev/gemini-api/docs/changelog",
+        "https://aistudio.google.com/docs/deprecations.md"
       ],
       "last_updated": "2026-12-01",
       "notes": "Standard 付费档（2026-10-13 GA，Stable）；不提供免费档。仅支持隐式缓存（提示 ≥4,096 tokens 自动启用，命中价为输入价 5%），不支持显式缓存，故无缓存写入价与存储费。无长上下文分档。Batch/Flex 为标准价 50%（含缓存），Priority 为 1.8×。介绍价（输入 $2.00 / 输出 $10.00 / 缓存 $0.10）已于 2026-11-30 结束。2026-12-02 复核：AI Studio 定价页 Standard 现只列输入 $4.00、输出 $20.00、缓存 $0.20（仍无长上下文分档）；Batch/Flex $2.00 / $10.00 / $0.10，Priority $7.20 / $36.00 / $0.36。已将基础价落成现价，并移除已于 2026-12-01 生效的 scheduled_increase 排期（该排期与现基础价相同）。官方还列有邀请制 Contributor 档（$2.00 / $10.00 / $0.10），本条未新增该档。",
@@ -201,6 +202,21 @@
       "links": {
         "self": "models/gemini-4-argon.json",
         "vendor": "vendors/google.json"
+      },
+      "lifecycle": {
+        "status": "scheduled",
+        "retired_at": null,
+        "retirement_date": "2026-12-15",
+        "timezone": null,
+        "precision": "date",
+        "original_text": "Effective December 15, 2026, API requests will automatically route to gemini-4-carbon",
+        "scope": "endpoint",
+        "routes_to": "gemini-4-carbon",
+        "conflict": false,
+        "note": "官方只给日期 December 15, 2026，未给时刻和时区。按约定从该日在地球上最早出现的时刻起拒绝估算，即 2026-12-14T10:00Z（UTC+14 的 2026-12-15 0:00）。估算不得使用路由目标的价格；gemini-4-carbon 不入库。",
+        "sources": [
+          "https://aistudio.google.com/docs/deprecations.md"
+        ]
       }
     },
     {

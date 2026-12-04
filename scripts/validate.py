@@ -47,7 +47,7 @@ def source_schema(d):
     props['limits']['properties']['max_output_tokens']['anyOf'] = [
         {'type': ['integer', 'null']}, {'const': 'n/a'}]
     props['unverified_fields']['uniqueItems'] = True
-    schema['required'] = [k for k in props if k != 'offpeak']
+    schema['required'] = [k for k in props if k not in ('offpeak', 'lifecycle')]
     schema['components'] = spec['components']
     return schema
 
@@ -65,10 +65,12 @@ def media_source_schema(d):
     out['modality'] = {'enum': ['image', 'video']}
     out['media_pricing'] = {'$ref': '#/components/schemas/MediaPricing'}
     out['unverified_fields']['uniqueItems'] = True
+    if 'lifecycle' in props:
+        out['lifecycle'] = copy.deepcopy(props['lifecycle'])
     components = copy.deepcopy(spec['components'])
     # Source files may omit an empty media price_schedule; the API always emits it.
     components['schemas']['MediaPricing']['required'].remove('price_schedule')
-    return {'type': 'object', 'required': list(out), 'properties': out, 'additionalProperties': False,
+    return {'type': 'object', 'required': [k for k in out if k != 'lifecycle'], 'properties': out, 'additionalProperties': False,
             'components': components}
 
 
@@ -234,6 +236,43 @@ def validate_media_schedule(m, fail):
                 fail(where, 'from %s: %s %s x %s disagrees with listed price' % (e['effective_from'], count_key, count, rate_key))
 
 
+
+def validate_lifecycle(m, fail):
+    """Minimal lifecycle subset: reuse field names from the unmerged currency/lifecycle contract."""
+    life = m.get('lifecycle')
+    if not life:
+        return
+    where = m['model_id']
+    if life.get('routes_to') and life['routes_to'] in (m['model_id'], m.get('id')):
+        fail(where, 'lifecycle.routes_to must not point at the same model')
+    if life['status'] == 'scheduled' and life.get('precision') == 'date':
+        if not life.get('retirement_date'):
+            fail(where, 'date-only scheduled retirement requires retirement_date')
+        if life.get('retired_at'):
+            fail(where, 'date-only scheduled retirement must not invent retired_at')
+        if life.get('timezone'):
+            fail(where, 'date-only scheduled retirement must not invent timezone')
+    if life['status'] == 'scheduled' and life.get('precision') == 'instant' and not life.get('retired_at'):
+        fail(where, 'scheduled retirement with precision=instant requires official retired_at')
+    if life.get('retired_at') and (life.get('precision') != 'instant' or not life.get('timezone')):
+        fail(where, 'exact retirement requires precision=instant and official timezone')
+    if life.get('retired_at'):
+        try:
+            instant = dt.datetime.fromisoformat(life['retired_at'].replace('Z', '+00:00'))
+            if instant.tzinfo is None or 'T' not in life['retired_at']:
+                raise ValueError()
+        except ValueError:
+            fail(where, 'retired_at requires precise official time and timezone')
+    if life['status'] == 'retired' and not life.get('retired_at') and not life.get('conflict'):
+        try:
+            observed = life.get('observed_at')
+            instant = dt.datetime.fromisoformat((observed or '').replace('Z', '+00:00'))
+            if instant.tzinfo is None or 'T' not in observed:
+                raise ValueError()
+        except ValueError:
+            fail(where, 'confirmed retired without exact T requires precise evidence observed_at, not an invented retirement time')
+
+
 def validate_data(d):
     errors = []
     def fail(where, message):
@@ -288,6 +327,7 @@ def validate_data(d):
         if schema_errors:
             continue
         where = m['model_id']
+        validate_lifecycle(m, fail)
         for k in REMOVED:
             if k in m:
                 fail(where, 'removed field ' + k)

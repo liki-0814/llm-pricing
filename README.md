@@ -76,7 +76,7 @@ main().catch(console.error);
 
 `getIndex()`、`listVendors()` 和 `listModalities()` 返回目录；`getModality('image')` 读取单一模态文件；`listModels({ modality: 'image' })` 在客户端按模态筛选，`sort: 'media_price'` 按图像 / 视频的最低标准档单价排序；`getOpenAPI()` 直接返回 OpenAPI 描述对象；`api.estimate(id, usage, options)` 可以一次取模型并计算。筛选和排序在客户端执行，HTTP 请求仍然是普通 GET 静态文件。`sort` 支持 input/output/cached_input/cache_write/context_length/max_output_tokens/name，前缀 `-` 表示降序；未知价格始终排最后。`meta.count` 是返回数，`matched_count` 是筛选匹配数，`total_count` 是全量数。
 
-客户端默认 15 秒超时，可用 `{timeoutMs: 5000}` 调整。错误具有稳定 `code`：`NOT_FOUND`、`HTTP_ERROR`、`TIMEOUT`、`NETWORK_ERROR`、`INVALID_RESPONSE`、`INVALID_ARGUMENT`、`PRICE_UNAVAILABLE`、`PRICE_EXPIRED`、`HISTORICAL_PRICE_UNAVAILABLE`、`UNSUPPORTED_SERVICE_TIER`、`LIMIT_EXCEEDED`、`TIME_REQUIRED`、`HOLIDAY_REQUIRED`。
+客户端默认 15 秒超时，可用 `{timeoutMs: 5000}` 调整。错误具有稳定 `code`：`NOT_FOUND`、`HTTP_ERROR`、`TIMEOUT`、`NETWORK_ERROR`、`INVALID_RESPONSE`、`INVALID_ARGUMENT`、`PRICE_UNAVAILABLE`、`PRICE_EXPIRED`、`HISTORICAL_PRICE_UNAVAILABLE`、`MODEL_RETIRED`、`UNSUPPORTED_SERVICE_TIER`、`LIMIT_EXCEEDED`、`TIME_REQUIRED`、`HOLIDAY_REQUIRED`。
 
 ## 命令行 DNS 超时的处理与线上检查
 

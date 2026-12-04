@@ -7,6 +7,20 @@
   "use strict";
   var PRICE = ["input", "output", "cached_input", "cache_write"];
   var CACHE = ["implicit_read", "explicit_read", "explicit_write", "explicit_write_1h", "explicit_write_12h", "storage_per_1M_tokens_hour"];
+  var availabilityFn = (function () {
+    if (typeof require === "function") {
+      try { return require("./availability.js").availability; } catch (e) {}
+    }
+    var g = typeof globalThis !== "undefined" ? globalThis : null;
+    if (g && g.LLMAvailability) return g.LLMAvailability.availability;
+    throw new Error("assets/availability.js is required");
+  })();
+  function assertEstimable(model, at) {
+    var avail = availabilityFn(model, at.toISOString());
+    if (!avail.estimable)
+      throw error("MODEL_RETIRED", avail.reason || "This model is not estimable at the requested time");
+    return avail;
+  }
   function error(code, message) { var e = new Error(message); e.code = code; return e; }
   function number(value, label, integer) {
     if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || (integer && !Number.isSafeInteger(value)))
@@ -54,7 +68,9 @@
     var allowedUsage = ["images", "size", "quality", "seconds", "resolution", "audio", "inputImages", "inputVideoSeconds"].concat(Object.keys(TOKEN_USAGE));
     Object.keys(usage).forEach(function (k) { if (allowedUsage.indexOf(k) < 0) throw error("INVALID_ARGUMENT", "Unknown usage field: " + k); });
     Object.keys(options).forEach(function (k) { if (k !== "tier" && k !== "at") throw error("INVALID_ARGUMENT", "Unknown estimate option: " + k); });
-    var day = date(options.at === undefined ? new Date().toISOString() : options.at).toISOString().slice(0, 10);
+    var at = date(options.at === undefined ? new Date().toISOString() : options.at);
+    assertEstimable(model, at);
+    var day = at.toISOString().slice(0, 10);
     var mp = mediaAt(model.media_pricing, day), tier = options.tier === undefined ? "standard" : options.tier;
     if (tier !== "standard" && tier !== "batch") throw error("INVALID_ARGUMENT", "tier must be standard or batch");
     function count(k, integer) { return usage[k] === undefined ? 0 : number(usage[k], k, integer); }
@@ -130,6 +146,7 @@
       throw error("INVALID_ARGUMENT", "cacheType must be implicit or explicit");
     var at = date(options.at === undefined ? new Date().toISOString() : options.at), day = at.toISOString().slice(0, 10), warnings = [];
     if (day < model.last_updated) throw error("HISTORICAL_PRICE_UNAVAILABLE", "This snapshot does not contain prices before " + model.last_updated);
+    assertEstimable(model, at);
     if (model.limits.max_output_tokens !== null && counts.outputTokens > model.limits.max_output_tokens)
       throw error("LIMIT_EXCEEDED", "outputTokens exceeds the documented maximum");
     if (model.context_length !== null && counts.inputTokens > model.context_length)
@@ -301,6 +318,6 @@
       estimate: async function (id, usage, options) { return estimate((await get("models/" + safeId(id) + ".json")).data, usage, options); },
       estimateMedia: async function (id, usage, options) { return estimateMedia((await get("models/" + safeId(id) + ".json")).data, usage, options); } };
   }
-  return { createClient: createClient, estimate: estimate, estimateMedia: estimateMedia, mediaPricingAt: function (model, at) {
+  return { createClient: createClient, estimate: estimate, estimateMedia: estimateMedia, availability: availabilityFn, mediaPricingAt: function (model, at) {
     return mediaAt(model.media_pricing, date(at).toISOString().slice(0, 10)); } };
 });
