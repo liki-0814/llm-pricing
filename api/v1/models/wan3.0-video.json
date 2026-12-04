@@ -5,7 +5,7 @@
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "aac193eee2693da289a625841f09f1a9324fb46d5cf2a1ed157eca9b7ee5b7b0"
+    "data_version": "d9a446d710c6220f48f29c4d95a114f62c4a4d70e149c8ee2144c04fc05b523f"
   },
   "data": {
     "id": "wan3.0-video",
@@ -55,8 +55,8 @@
       "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan3-0-video",
       "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide"
     ],
-    "last_updated": "2026-12-04",
-    "notes": "按秒计价：480P $0.05、720P $0.10、1080P $0.20（新加坡国际站美元，官方定价页 Last Updated: Dec 04, 2026）。该页已不再标注限时 7 折 / 30% off，已去掉过时的 promotion 字段；基础价未变。计费时长 = 输入视频秒数 + 输出视频秒数；2–30 秒、30 fps，原生音频可开关（价格不区分）。预览版；新用户免费额度 30 秒。",
+    "last_updated": "2026-12-03",
+    "notes": "按秒计价：480P $0.05、720P $0.10、1080P $0.20（新加坡国际站美元，官方定价页 Last Updated: Dec 03, 2026）。该页已不再标注限时 7 折 / 30% off，已去掉过时的 promotion 字段；基础价未变。计费时长 = 输入视频秒数 + 输出视频秒数；2–30 秒、30 fps，原生音频可开关（价格不区分）。预览版；新用户免费额度 30 秒。",
     "reasoning_effort": {
       "supported": false,
       "levels": null,

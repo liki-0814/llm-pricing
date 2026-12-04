@@ -230,7 +230,7 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(self.invalid('grok-imagine-image-2.0', lambda m: m['media_pricing'].update(sources=[])))
         wan = self.model('wan3.0-video')
         self.assertIsNone(wan['media_pricing']['promotion'])
-        self.assertEqual(wan['last_updated'], '2026-12-04')
+        self.assertEqual(wan['last_updated'], '2026-12-03')
         self.assertEqual(wan['media_pricing']['video_prices'][1]['price_per_second'], 0.1)  # list price unchanged
         self.assertTrue(self.invalid('wan3.0-video', lambda m: m['media_pricing'].update(promotion={'discount_percent': 30, 'effective_until': '2026-01-01', 'note': 'stale'})))
 
