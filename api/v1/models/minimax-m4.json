@@ -1,0 +1,111 @@
+{
+  "api_version": "v1",
+  "meta": {
+    "updated_at": "2026-12-04",
+    "currency": "USD",
+    "unit": "per_1M_tokens",
+    "unit_label": "USD per 1M tokens",
+    "data_version": "d9a446d710c6220f48f29c4d95a114f62c4a4d70e149c8ee2144c04fc05b523f"
+  },
+  "data": {
+    "id": "minimax-m4",
+    "name": "MiniMax-M4",
+    "vendor": "minimax",
+    "vendor_name": "MiniMax",
+    "modality": "text",
+    "currency": "USD",
+    "unit": "per_1M_tokens",
+    "pricing": {
+      "input": 0.8,
+      "output": 3.1,
+      "cached_input": 0.05,
+      "cache_write": null
+    },
+    "pricing_status": {
+      "input": "verified",
+      "output": "verified",
+      "cached_input": "verified",
+      "cache_write": "not_listed"
+    },
+    "price_basis": {
+      "type": "official",
+      "reference_model_id": null,
+      "sources": [
+        "https://platform.minimax.io/docs/guides/pricing-paygo",
+        "https://platform.minimax.io/docs/guides/text-generation"
+      ],
+      "note": "价格依据官方来源；具体分档、促销与地区见计费说明。"
+    },
+    "billing": {
+      "channel": "pay_as_you_go",
+      "price_type": "current",
+      "region": null,
+      "cached_input_type": "unspecified",
+      "note": "仅估算记录范围内的 token 与缓存费用，不包含工具、税费或订阅额度结算。"
+    },
+    "off_peak_schedule": null,
+    "has_off_peak": false,
+    "off_peak_pricing": null,
+    "peak_note": null,
+    "context_length": 1000000,
+    "context_length_label": "1,000,000 tokens",
+    "source_url": "https://platform.minimax.io/docs/guides/pricing-paygo",
+    "extra_sources": [
+      "https://platform.minimax.io/docs/guides/text-generation"
+    ],
+    "last_updated": "2026-12-04",
+    "notes": "API 模型名 MiniMax-M4（官方要求请求使用该调用 ID）。按量价：输入 $0.80 / 输出 $3.10 / 缓存命中 $0.05（每百万 tokens）。官方定价页未列缓存写入价，也未列 Priority 档，均不编造。上下文窗口 1,000,000 tokens。官方还写 available on M Plan，本条只记按量价。最大输出官方页未给出精确上限，列入未核实。",
+    "reasoning_effort": {
+      "supported": true,
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default": "max",
+      "can_disable": false,
+      "status": "verified",
+      "field_status": {
+        "supported": "verified",
+        "levels": "verified",
+        "default": "verified",
+        "can_disable": "verified"
+      },
+      "note": "官方：OpenAI 格式 reasoning_effort / Anthropic 格式 output_config.effort / Responses 格式 reasoning.effort，取 low/medium/high/xhigh/max，缺省为 max。思考无法关闭：thinking.type=disabled 或 effort=none 返回 400，需降低 effort 以减少思考。",
+      "sources": [
+        "https://platform.minimax.io/docs/guides/text-generation"
+      ]
+    },
+    "limits": {
+      "context_length": 1000000,
+      "max_output_tokens": null,
+      "status": "partial",
+      "note": "官方 text-generation 页：Context Window 1,000,000。最大输出未在官方定价页或该调用页列出，不编造。",
+      "sources": [
+        "https://platform.minimax.io/docs/guides/text-generation"
+      ]
+    },
+    "media_pricing": null,
+    "pricing_tiers": [],
+    "service_tiers": [],
+    "cache_pricing": {
+      "implicit_read": null,
+      "explicit_read": null,
+      "explicit_write": null,
+      "explicit_write_1h": null,
+      "explicit_write_12h": null,
+      "storage_per_1M_tokens_hour": null,
+      "note": "缓存读取价即 pricing.cached_input；官方按量价页未列缓存写入价，不编造。"
+    },
+    "price_schedule": [],
+    "unverified_fields": [
+      "limits.max_output_tokens"
+    ],
+    "links": {
+      "self": "models/minimax-m4.json",
+      "vendor": "vendors/minimax.json"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "api_version": "v1",
+  "meta": {
+    "updated_at": "2026-12-04",
+    "currency": "USD",
+    "unit": "per_1M_tokens",
+    "unit_label": "USD per 1M tokens",
+    "data_version": "d9a446d710c6220f48f29c4d95a114f62c4a4d70e149c8ee2144c04fc05b523f"
+  },
+  "data": {
+    "id": "glm-5.4",
+    "name": "GLM-5.4",
+    "vendor": "zhipu",
+    "vendor_name": "智谱 Z.ai",
+    "modality": "text",
+    "currency": "USD",
+    "unit": "per_1M_tokens",
+    "pricing": {
+      "input": 1.4,
+      "output": 4.4,
+      "cached_input": 0.26,
+      "cache_write": null
+    },
+    "pricing_status": {
+      "input": "verified",
+      "output": "verified",
+      "cached_input": "verified",
+      "cache_write": "not_listed"
+    },
+    "price_basis": {
+      "type": "official",
+      "reference_model_id": null,
+      "sources": [
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "note": "价格依据官方来源；具体分档、促销与地区见计费说明。"
+    },
+    "billing": {
+      "channel": "pay_as_you_go",
+      "price_type": "current",
+      "region": null,
+      "cached_input_type": "unspecified",
+      "note": "仅估算记录范围内的 token 与缓存费用，不包含工具、税费或订阅额度结算。"
+    },
+    "off_peak_schedule": null,
+    "has_off_peak": false,
+    "off_peak_pricing": null,
+    "peak_note": null,
+    "context_length": 1000000,
+    "context_length_label": "1M",
+    "source_url": "https://docs.z.ai/guides/overview/pricing",
+    "extra_sources": [
+      "https://docs.z.ai/guides/llm/glm-5.4"
+    ],
+    "last_updated": "2026-12-03",
+    "notes": "Z.ai 国际站美元价。官方 Model Code 为 glm-5.4。缓存存储费目前限时免费。上下文长度与最大输出取自 Z.ai 模型页（Context Length 1M、Maximum Output Tokens 128K）；官方未给更精确的 token 数，上下文按 1M=1,000,000、最大输出按 128K=128,000 记录。文本参数官方写明与 GLM-5.3 一致。",
+    "reasoning_effort": {
+      "supported": true,
+      "levels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "max",
+      "can_disable": false,
+      "status": "verified",
+      "field_status": {
+        "supported": "verified",
+        "levels": "verified",
+        "default": "verified",
+        "can_disable": "verified"
+      },
+      "note": "官方：文本参数与 GLM-5.3 一致；推荐 reasoning_effort: max；thinking.type 只支持 enabled。沿用 GLM-5.3 的 low/high/max（缺省 max），推理无法关闭。",
+      "sources": [
+        "https://docs.z.ai/guides/llm/glm-5.4",
+        "https://docs.z.ai/guides/overview/pricing"
+      ]
+    },
+    "limits": {
+      "context_length": 1000000,
+      "max_output_tokens": 128000,
+      "status": "verified",
+      "note": "官方模型页：Context Length 1M、Maximum Output Tokens 128K。官方未给更精确的 token 数，上下文按 1M=1,000,000、最大输出按 128K=128,000 记录。",
+      "sources": [
+        "https://docs.z.ai/guides/llm/glm-5.4"
+      ]
+    },
+    "media_pricing": null,
+    "pricing_tiers": [],
+    "service_tiers": [],
+    "cache_pricing": {
+      "implicit_read": null,
+      "explicit_read": null,
+      "explicit_write": null,
+      "explicit_write_1h": null,
+      "explicit_write_12h": null,
+      "storage_per_1M_tokens_hour": 0.0,
+      "note": "Z.ai 缓存命中价即 pricing.cached_input；“缓存存储费”官方标注 Limited-time Free（限时免费，当前 $0，到期后价格官方未公布）；无缓存写入价。"
+    },
+    "price_schedule": [
+      {
+        "kind": "promotion",
+        "effective_from": null,
+        "effective_until": null,
+        "input": null,
+        "output": null,
+        "cached_input": null,
+        "cache_write": null,
+        "note": "缓存存储限时免费，官方未公布截止日期或到期后价格，后续费用需复核。",
+        "multiplier": null,
+        "cache_pricing": {
+          "storage_per_1M_tokens_hour": 0
+        },
+        "sources": [
+          "https://docs.z.ai/guides/overview/pricing"
+        ]
+      }
+    ],
+    "unverified_fields": [],
+    "links": {
+      "self": "models/glm-5.4.json",
+      "vendor": "vendors/zhipu.json"
+    }
+  }
+}

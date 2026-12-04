@@ -102,6 +102,19 @@
     return (arr || []).map(function (u) { return '<a class="rsrc" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u.replace(/^https?:\/\//, "")) + "</a>"; }).join("");
   }
   function block(title, body, wide) { return '<section class="dblock' + (wide ? " wide" : "") + '"><h4>' + title + "</h4>" + body + "</section>"; }
+  function lifeAvail(m, at) {
+    if (typeof LLMAvailability === "undefined" || !LLMAvailability.availability) return { status: "active", estimable: true, reason: null };
+    return LLMAvailability.availability(m, at || new Date().toISOString());
+  }
+  function lifeBadge(m) {
+    if (!m.lifecycle) return "";
+    var avail = lifeAvail(m), title = esc(m.lifecycle.original_text || avail.reason || "");
+    if (!avail.estimable)
+      return '<span class="tbd" title="' + title + '">已停用' + (m.lifecycle.routes_to ? " · 路由至 " + esc(m.lifecycle.routes_to) : "") + "</span>";
+    if (avail.status === "scheduled" && m.lifecycle.retirement_date)
+      return '<span class="tbd" title="' + title + '">将于 ' + esc(m.lifecycle.retirement_date) + " 起停用</span>";
+    return "";
+  }
   function detailHtml(m) {
     var out = [], x, L = m.limits || {};
     // 1 tiers
@@ -155,13 +168,22 @@
     x += '<p class="dnote">计费渠道：' + (billing.channel === "subscription" ? "订阅" : "按量付费") + (billing.region ? " · 地区：" + esc(billing.region) : "") +
       ' · 主价格口径：' + esc(billing.price_type || "current") + ' · 缓存类型：' + esc(billing.cached_input_type || "unspecified") + '</p>';
     out.push(block("价格依据与计费口径", x, true));
+    if (m.lifecycle) {
+      var life = m.lifecycle, avail = lifeAvail(m);
+      x = '<p class="dnote"><b>' + (avail.estimable ? (avail.status === "scheduled" ? "已公告停用排期" : "生命周期") : "已停用，不按此价估算") + "</b>：" + esc(life.original_text || life.note || "") + "</p>";
+      if (life.retirement_date) x += '<p class="dnote">官方日期：' + esc(life.retirement_date) + (life.timezone ? "（" + esc(life.timezone) + "）" : "（未给时刻和时区）") + "</p>";
+      if (life.routes_to) x += '<p class="dnote">官方路由目标：' + esc(life.routes_to) + "（估算不使用目标价格）</p>";
+      if (life.note) x += '<p class="dnote">' + esc(life.note) + "</p>";
+      x += srcLinks(life.sources);
+      out.push(block("生命周期", x, true));
+    }
     // 5 sources
     var urls = [];
     var structuredSources = [];
     sv.concat(m.price_schedule || [], m.off_peak_schedule ? [m.off_peak_schedule] : []).forEach(function (rule) {
       structuredSources = structuredSources.concat(rule.sources || []);
     });
-    [m.source_url].concat(m.extra_sources || [], L.sources || [], basis.sources || [], structuredSources).forEach(function (u) { if (u && urls.indexOf(u) === -1) urls.push(u); });
+    [m.source_url].concat(m.extra_sources || [], L.sources || [], basis.sources || [], (m.lifecycle && m.lifecycle.sources) || [], structuredSources).forEach(function (u) { if (u && urls.indexOf(u) === -1) urls.push(u); });
     x = srcLinks(urls);
     if (L.note) x += '<p class="dnote"><b>上限口径：</b>' + esc(L.note) + "</p>";
     (m.price_schedule || []).forEach(function (e) {
@@ -177,16 +199,18 @@
   }
   function row(m, best) {
     var slug = LP.slug(m.vendor);
-    var notes = (m.price_basis && m.price_basis.type === "reference" ? '<span class="tbd" title="' + esc(m.price_basis.note) + '">参照价 · ' + esc(m.price_basis.reference_model_id) + '</span>' : "") +
+    var retired = m.lifecycle && !lifeAvail(m).estimable;
+    var notes = lifeBadge(m) +
+      (m.price_basis && m.price_basis.type === "reference" ? '<span class="tbd" title="' + esc(m.price_basis.note) + '">参照价 · ' + esc(m.price_basis.reference_model_id) + '</span>' : "") +
       (m.notes ? '<details class="note"><summary>备注</summary><p>' + esc(m.notes) + "</p></details>" : "");
     var idBtn = m.model_id ? '<button type="button" class="model-id" data-copy="' + esc(m.model_id) + '" title="点击复制模型 ID">' + esc(m.model_id) + "</button>" : "";
     var det = '<button type="button" class="detail-btn" data-id="' + esc(m.model_id) + '" aria-expanded="' + (state.open[m.model_id] ? "true" : "false") + '">详情<span class="chev" aria-hidden="true"></span></button>';
     var cells = [
       ["c-model", "厂商 / 模型", '<span class="badge">' + esc(m.vendor) + '</span><div class="model-name">' + esc(m.model) + "</div>" + idBtn + notes + '<div class="model-act">' + det + "</div>"],
-      ["num c-in", "输入", priceCell(m.input, best.input === m.input)],
-      ["num c-out", "输出", priceCell(m.output, best.output === m.output)],
-      ["num c-cr", "缓存输入", priceCell(m.cached_input, best.cached_input === m.cached_input)],
-      ["num c-cw", "缓存写入", priceCell(m.cache_write, best.cache_write === m.cache_write)],
+      ["num c-in", "输入", retired ? '<span class="na" title="已停用，不按此价估算">' + (isNum(m.input) ? money(m.input) + "（停用）" : "—") + "</span>" : priceCell(m.input, best.input === m.input)],
+      ["num c-out", "输出", retired ? '<span class="na" title="已停用，不按此价估算">' + (isNum(m.output) ? money(m.output) + "（停用）" : "—") + "</span>" : priceCell(m.output, best.output === m.output)],
+      ["num c-cr", "缓存输入", retired ? '<span class="na" title="已停用，不按此价估算">' + (isNum(m.cached_input) ? money(m.cached_input) + "（停用）" : "—") + "</span>" : priceCell(m.cached_input, best.cached_input === m.cached_input)],
+      ["num c-cw", "缓存写入", retired ? '<span class="na" title="已停用，不按此价估算">' + (isNum(m.cache_write) ? money(m.cache_write) + "（停用）" : "—") + "</span>" : priceCell(m.cache_write, best.cache_write === m.cache_write)],
       ["c-peak" + (m.peak_note || m.offpeak ? "" : " empty-peak"), "高峰 / 闲时", peakCell(m)],
       ["num c-ctx", "最大上下文", ctxCell(m)],
       ["num c-lim", "最大输出", outCell(m)],
@@ -349,7 +373,7 @@
     var best = {}, media = state.modality !== "text";
     $("priceTable").hidden = media; $("mediaTable").hidden = !media;
     PRICE_KEYS.forEach(function (k) {
-      var vals = list.map(function (m) { return m[k]; }).filter(isNum);
+      var vals = list.filter(function (m) { return !m.lifecycle || lifeAvail(m).estimable; }).map(function (m) { return m[k]; }).filter(isNum);
       // only mark a "lowest" when there is something to compare against
       best[k] = vals.length > 1 ? Math.min.apply(null, vals) : undefined;
     });

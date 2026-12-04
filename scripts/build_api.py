@@ -218,7 +218,7 @@ def model_obj(m):
     else:
         reasoning, limits = media_na_objects(m)
         media = media_obj(m["media_pricing"])
-    return {
+    out = {
         "id": m["model_id"],
         "name": m["model"],
         "vendor": VENDOR_SLUGS[m["vendor"]],
@@ -251,6 +251,9 @@ def model_obj(m):
         "links": {"self": "models/%s.json" % m["model_id"],
                   "vendor": "vendors/%s.json" % VENDOR_SLUGS[m["vendor"]]},
     }
+    if m.get("lifecycle") is not None:
+        out["lifecycle"] = copy.deepcopy(m["lifecycle"])
+    return out
 
 
 def base_meta(d, count=None):
@@ -407,6 +410,23 @@ def extend_schemas(model, cache_pricing, price):
         "multiplier": {"type": ["number", "null"], "exclusiveMinimum": 0},
         "cache_pricing": obj({k: price for k in CACHE_FIELDS if k != "note"}, []), "sources": urls})
     event["required"] += ["multiplier", "cache_pricing", "sources"]
+    nullable = {"type": ["string", "null"]}
+    model["properties"]["lifecycle"] = {"type": ["object", "null"], "properties": {
+        "status": {"enum": ["active", "scheduled", "pending_confirmation", "retired"]},
+        "retired_at": {"type": ["string", "null"], "format": "date-time"},
+        "observed_at": {"type": ["string", "null"], "format": "date-time"},
+        "retirement_date": {"type": ["string", "null"], "format": "date"},
+        "timezone": nullable,
+        "precision": {"enum": ["instant", "date", "unknown"]},
+        "original_text": nullable,
+        "scope": {"enum": ["entity", "endpoint"]},
+        "routes_to": nullable,
+        "conflict": {"type": "boolean"},
+        "note": nullable,
+        "sources": {"type": "array", "items": {"type": "string", "format": "uri"}, "minItems": 1}},
+        "required": ["status", "retired_at", "retirement_date", "timezone", "precision", "original_text", "scope", "routes_to", "conflict", "note", "sources"],
+        "additionalProperties": False,
+        "description": "Optional official lifecycle. Field names match the currency/lifecycle contract. Date-only scheduled retirements refuse estimates at UTC+14 midnight on retirement_date."}
     def strict(schema):
         if isinstance(schema, dict):
             if "properties" in schema:

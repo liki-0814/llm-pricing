@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-02",
+    "updated_at": "2026-12-04",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "e0bc3d9ea1727a07f23626d11e428b0531e3675a238306e83f77b9dd1344e059",
+    "data_version": "d9a446d710c6220f48f29c4d95a114f62c4a4d70e149c8ee2144c04fc05b523f",
     "count": 9
   },
   "data": [
@@ -92,8 +92,9 @@
     {
       "slug": "zhipu",
       "name": "智谱 Z.ai",
-      "model_count": 5,
+      "model_count": 6,
       "model_ids": [
+        "glm-5.4",
         "glm-5.3",
         "glm-5.3-flash",
         "glm-5.3-flashx",
@@ -101,7 +102,7 @@
         "glm-image"
       ],
       "modality_counts": {
-        "text": 4,
+        "text": 5,
         "image": 1,
         "video": 0
       },
@@ -198,8 +199,9 @@
     {
       "slug": "minimax",
       "name": "MiniMax",
-      "model_count": 7,
+      "model_count": 8,
       "model_ids": [
+        "minimax-m4",
         "minimax-m3",
         "minimax-m3.1-flash",
         "minimax-h3",
@@ -209,7 +211,7 @@
         "minimax-image-01"
       ],
       "modality_counts": {
-        "text": 2,
+        "text": 3,
         "image": 1,
         "video": 4
       },

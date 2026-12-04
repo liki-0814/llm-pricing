@@ -204,7 +204,7 @@
         (estimate.price_basis.type === "reference" ? " · 不代表订阅实际扣费" : "");
       $("costOut").textContent = JSON.stringify(estimate, null, 2);
     } catch (e) {
-      var messages = {PRICE_UNAVAILABLE:"所用费用项没有可核实的价格",HOLIDAY_REQUIRED:"高峰时段需确认是否为中国法定节假日",TIME_REQUIRED:"请填写带时区的完整时间",PRICE_EXPIRED:"促销已超出已确认期限，需复核",HISTORICAL_PRICE_UNAVAILABLE:"本快照不含更早的历史价格",LIMIT_EXCEEDED:"输入或输出超过已记录的上限",INVALID_ARGUMENT:"输入参数不正确"};
+      var messages = {PRICE_UNAVAILABLE:"所用费用项没有可核实的价格",HOLIDAY_REQUIRED:"高峰时段需确认是否为中国法定节假日",TIME_REQUIRED:"请填写带时区的完整时间",PRICE_EXPIRED:"促销已超出已确认期限，需复核",HISTORICAL_PRICE_UNAVAILABLE:"本快照不含更早的历史价格",MODEL_RETIRED:"该型号在所查时刻已停用或已路由到其他型号，本库不按原价估算",LIMIT_EXCEEDED:"输入或输出超过已记录的上限",INVALID_ARGUMENT:"输入参数不正确"};
       $("costStatus").textContent = (messages[e.code] || "无法估算") + "：" + e.message;
       $("costOut").textContent = "";
     }

@@ -3,7 +3,7 @@
   "info": {
     "title": "LLM API Pricing (static JSON API)",
     "version": "1.2.0",
-    "description": "Read-only static JSON files generated from data/prices.json by scripts/build_api.py and served by GitHub Pages. All prices are USD. Text models are priced per 1M tokens (top-level pricing); image and video generation models (modality image / video) carry pricing_status not_applicable and express prices in media_pricing (per image by size and quality, per second of video by resolution and audio, and per-modality token prices). Only GET is supported; there is no server-side filtering or query parameters, filter on the client. CORS: GitHub Pages sends Access-Control-Allow-Origin: * so files can be fetched from any origin. Dataset updated_at: 2026-12-02."
+    "description": "Read-only static JSON files generated from data/prices.json by scripts/build_api.py and served by GitHub Pages. All prices are USD. Text models are priced per 1M tokens (top-level pricing); image and video generation models (modality image / video) carry pricing_status not_applicable and express prices in media_pricing (per image by size and quality, per second of video by resolution and audio, and per-modality token prices). Only GET is supported; there is no server-side filtering or query parameters, filter on the client. CORS: GitHub Pages sends Access-Control-Allow-Origin: * so files can be fetched from any origin. Dataset updated_at: 2026-12-04."
   },
   "servers": [
     {
@@ -101,6 +101,7 @@
                 "claude-sonnet-5",
                 "claude-sonnet-4.6",
                 "claude-haiku-5.5",
+                "glm-5.4",
                 "glm-5.3",
                 "glm-5.3-flash",
                 "glm-5.3-flashx",
@@ -122,6 +123,7 @@
                 "gemini-3.8-flash",
                 "gemini-3.5-flash-lite",
                 "gemini-3.1-pro-preview",
+                "minimax-m4",
                 "minimax-m3",
                 "minimax-m3.1-flash",
                 "kimi-for-coding",
@@ -1417,6 +1419,106 @@
                 "additionalProperties": false
               }
             ]
+          },
+          "lifecycle": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "active",
+                  "scheduled",
+                  "pending_confirmation",
+                  "retired"
+                ]
+              },
+              "retired_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "observed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "retirement_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "timezone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "precision": {
+                "enum": [
+                  "instant",
+                  "date",
+                  "unknown"
+                ]
+              },
+              "original_text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scope": {
+                "enum": [
+                  "entity",
+                  "endpoint"
+                ]
+              },
+              "routes_to": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conflict": {
+                "type": "boolean"
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "status",
+              "retired_at",
+              "retirement_date",
+              "timezone",
+              "precision",
+              "original_text",
+              "scope",
+              "routes_to",
+              "conflict",
+              "note",
+              "sources"
+            ],
+            "additionalProperties": false,
+            "description": "Optional official lifecycle. Field names match the currency/lifecycle contract. Date-only scheduled retirements refuse estimates at UTC+14 midnight on retirement_date."
           }
         },
         "additionalProperties": false
