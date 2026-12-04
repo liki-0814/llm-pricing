@@ -21,7 +21,7 @@ class ValidationTests(unittest.TestCase):
 
     def test_openai_12h_cache_write_rules(self):
         m = self.model('gpt-5.6-sol')
-        self.assertEqual((m['cache_pricing']['explicit_write_12h'], m['pricing_tiers'][0]['cache_pricing']['explicit_write_12h']), (10.0, 20.0))
+        self.assertEqual((m['cache_pricing']['explicit_write_12h'], m['pricing_tiers'][0]['cache_pricing']['explicit_write_12h']), (12.5, 25.0))
         self.assertIsNone(m['cache_pricing']['explicit_write_1h'])
         for mutate in (lambda m: m['pricing_tiers'][0].update(cache_pricing=None),
                        lambda m: m['cache_pricing'].update(explicit_write_12h=1.0),
@@ -93,7 +93,7 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(validate.validate_api(self.data, files))
 
     def test_expired_or_reversed_schedule(self):
-        e = self.model('gpt-5.6-sol')['price_schedule'][0]; e['effective_until'] = '2026-10-10'
+        e = self.model('gpt-6-astra-law')['price_schedule'][0]; e['effective_until'] = '2026-10-10'
         self.assertTrue(validate.validate_data(self.data))
         e['effective_until'] = '2026-12-01'; e['effective_from'] = '2026-12-02'
         self.assertTrue(validate.validate_data(self.data))
@@ -104,7 +104,14 @@ class ValidationTests(unittest.TestCase):
         m['price_schedule'].append(e)
         self.assertTrue(validate.validate_data(self.data))
         m['price_schedule'].pop()
-        e = self.model('gpt-5.6-sol')['price_schedule'][0]; e['input'] += 1
+        sol = self.model('gpt-5.6-sol')
+        e = {
+            'kind': 'promotion', 'effective_from': None, 'effective_until': sol['last_updated'],
+            'input': sol['input'] + 1, 'output': sol['output'], 'cached_input': sol['cached_input'],
+            'cache_write': sol['cache_write'], 'note': 'test', 'multiplier': None,
+            'cache_pricing': {}, 'sources': [sol['source_url']],
+        }
+        sol['price_schedule'].append(e)
         self.assertTrue(validate.validate_data(self.data))
 
     def test_version_and_reference_status(self):
@@ -292,8 +299,10 @@ class MediaScheduleTests(unittest.TestCase):
         self.assertTrue(self.invalid(lambda m: m['media_pricing']['price_schedule'].append(copy.deepcopy(s(m)))))
 
     def test_text_price_schedule_unchanged(self):
-        m = next(x for x in self.data['models'] if x['model_id'] == 'gpt-5.6-sol')
+        m = next(x for x in self.data['models'] if x['model_id'] == 'gpt-6-astra-law')
         self.assertEqual(m['price_schedule'][0]['kind'], 'promotion')
         self.assertEqual(set(build_api.schedule_obj(m['price_schedule'][0])),
                          {'kind', 'effective_from', 'effective_until', 'input', 'output', 'cached_input', 'cache_write',
                           'note', 'multiplier', 'cache_pricing', 'sources'})
+        sol = next(x for x in self.data['models'] if x['model_id'] == 'gpt-5.6-sol')
+        self.assertEqual(sol['price_schedule'], [])

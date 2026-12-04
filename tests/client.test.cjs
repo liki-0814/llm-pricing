@@ -340,6 +340,8 @@ test('media models without price_schedule and text price_schedule behave as befo
   close(estimateMedia(video, { seconds: 8, resolution: '1080p' }, { at: '2030-01-01' }).total, 2);
   const sol = all.data.find(m => m.id === 'gpt-5.6-sol');
   assert.equal(sol.media_pricing, null);
-  close(estimate(sol, usage(100000, 10000), { at: '2026-11-30' }).total, 0.1 * 4 + 0.01 * 20);   // promotion applies through its official end date (inclusive)
-  code(() => estimate(sol, usage(1, 1), { at: '2026-12-01' }), 'PRICE_EXPIRED');
+  // Official list $5/$30 first appeared on 2026-12-02; last_updated is that snapshot day.
+  // The expired promotion entry was removed (keeping it would still raise PRICE_EXPIRED after the end date).
+  code(() => estimate(sol, usage(1, 1), { at: '2026-12-01' }), 'HISTORICAL_PRICE_UNAVAILABLE');
+  close(estimate(sol, usage(100000, 10000), { at: '2026-12-02' }).total, 0.1 * 5 + 0.01 * 30);
 });

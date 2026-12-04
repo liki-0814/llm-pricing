@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-01",
+    "updated_at": "2026-12-02",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "bd0ca6030ffcd9873cfc36471ce2f3b8ff81a3574f6741826c8a478f641f23dc"
+    "data_version": "e0bc3d9ea1727a07f23626d11e428b0531e3675a238306e83f77b9dd1344e059"
   },
   "data": {
     "id": "gpt-5.6-sol",
@@ -16,10 +16,10 @@
     "currency": "USD",
     "unit": "per_1M_tokens",
     "pricing": {
-      "input": 4.0,
-      "output": 20.0,
-      "cached_input": 0.4,
-      "cache_write": 5.0
+      "input": 5.0,
+      "output": 30.0,
+      "cached_input": 0.5,
+      "cache_write": 6.25
     },
     "pricing_status": {
       "input": "verified",
@@ -53,8 +53,8 @@
       "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
       "https://developers.openai.com/api/docs/guides/prompt-caching"
     ],
-    "last_updated": "2026-11-30",
-    "notes": "表中为短上下文（≤272K 输入）标准价；长上下文（>272K）：输入 $8.0、缓存读取 $0.8、缓存写入 $10.0、输出 $30.0。Batch/Flex 约为标准价 50%，Fast 模式约 2 倍。数据驻留端点加收 10%。官方写明 GPT-5.6 Sol 促销价 available until November 30, 2026（官方未给时刻和时区）。2026-12-01 复核：该日期已过，官方模型页与 pricing.md 仍列 $4 / $0.4 / $20；到期后的非促销价官方未公布（待核实），不视为已改价。 上下文窗口 1,050,000 tokens（最大输出 128K），来自 OpenAI 模型页。 Responses API 可选 12 小时缓存 TTL：缓存写入 $10.0（长上下文 $20.0），即输入价 ×2.5；默认 30 分钟 TTL 写入价见 cache_write。",
+    "last_updated": "2026-12-02",
+    "notes": "表中为短上下文（≤272K 输入）标准价；长上下文（>272K）：输入 $10.0、缓存读取 $1.0、缓存写入 $12.50、输出 $45.0。Batch/Flex 约为标准价 50%，Fast 模式约 2 倍（官方表头为 Fast；同页注明 Priority processing was renamed Fast mode on July 30, 2026）。数据驻留端点加收 10%。促销价（短上下文输入 $4 / 输出 $20 / 缓存 $0.4 / 写入 $5）官方原写明 available until November 30, 2026（官方未给时刻和时区）。2026-12-01 官方定价页与模型页仍列该促销价。2026-12-02 官方页首次改为现价，促销说明已删除：Standard 现列为短上下文输入 $5.00 / 输出 $30.00 / 缓存 $0.50 / 30 分钟写 $6.25 / 12 小时写 $12.50，长上下文 $10.00 / $45.00 / $1.00 / $12.50 / $25.00；Batch 与 Flex 短上下文 $2.50 / $15.00 / $0.25 / $3.125 / $6.25，长上下文 $5.00 / $22.50 / $0.50 / $6.25 / $12.50；Fast 短上下文 $10.00 / $60.00 / $1.00 / $12.50 / $25.00，长上下文 $20.00 / $90.00 / $2.00 / $25.00 / $50.00。已将基础价改为现价，并按校验规则删除已结束的 promotion 排期（若保留，estimate 在截止日后会报 PRICE_EXPIRED；且 effective_until 早于 last_updated 无法通过校验）。上下文窗口 1,050,000 tokens（最大输出 128K），来自 OpenAI 模型页。 Responses API 可选 12 小时缓存 TTL：缓存写入 $12.50（长上下文 $25.0），即输入价 ×2.5；默认 30 分钟 TTL 写入价见 cache_write。",
     "reasoning_effort": {
       "supported": true,
       "levels": [
@@ -94,18 +94,18 @@
         "condition": "input_tokens>272000",
         "input_tokens_gt": 272000,
         "input_tokens_lte": null,
-        "input": 8.0,
-        "output": 30.0,
-        "cached_input": 0.8,
-        "cache_write": 10.0,
+        "input": 10.0,
+        "output": 45.0,
+        "cached_input": 1.0,
+        "cache_write": 12.5,
         "cache_pricing": {
           "implicit_read": null,
           "explicit_read": null,
-          "explicit_write": 10.0,
+          "explicit_write": 12.5,
           "explicit_write_1h": null,
-          "explicit_write_12h": 20.0,
+          "explicit_write_12h": 25.0,
           "storage_per_1M_tokens_hour": null,
-          "note": "长上下文档（>272K 输入）缓存写入：30 分钟 TTL $10.0、12 小时 TTL $20.0（官方定价页）。"
+          "note": "长上下文档（>272K 输入）缓存写入：30 分钟 TTL $12.50、12 小时 TTL $25.0（官方定价页）。"
         },
         "note": "官方：输入超过 272K tokens 的请求，整个请求按长上下文价计费。"
       }
@@ -199,29 +199,13 @@
     "cache_pricing": {
       "implicit_read": null,
       "explicit_read": null,
-      "explicit_write": 5.0,
+      "explicit_write": 6.25,
       "explicit_write_1h": null,
-      "explicit_write_12h": 10.0,
+      "explicit_write_12h": 12.5,
       "storage_per_1M_tokens_hour": null,
       "note": "OpenAI 提示缓存：pricing.cached_input 为缓存命中价，pricing.cache_write / cache_pricing.explicit_write 为默认 30 分钟 TTL 缓存写入价（官方：标准输入价 ×1.25）；cache_pricing.explicit_write_12h 为 Responses API 可选 12 小时最短 TTL（prompt_cache_options.ttl=\"12h\"）缓存写入价（官方：标准输入价 ×2.5）。两者均为写入总价，不是叠加费用；缓存读价与 TTL 无关。长上下文档缓存价同为 2×（见 pricing_tiers[].cache_pricing）。"
     },
-    "price_schedule": [
-      {
-        "kind": "promotion",
-        "effective_from": null,
-        "effective_until": "2026-11-30",
-        "input": 4.0,
-        "output": 20.0,
-        "cached_input": 0.4,
-        "cache_write": 5.0,
-        "note": "GPT-5.6 Sol 促销价（输入 $4 / 输出 $20，较此前降 20% / 33%）：官方写明 promotional pricing is available until November 30, 2026（官方未给时刻和时区）。2026-12-01 复核时该日期已过，官方模型页与 pricing.md 仍列 $4 / $0.4 / $20；到期后价格官方未公布（待核实）。",
-        "multiplier": null,
-        "cache_pricing": {},
-        "sources": [
-          "https://developers.openai.com/api/docs/pricing"
-        ]
-      }
-    ],
+    "price_schedule": [],
     "unverified_fields": [],
     "links": {
       "self": "models/gpt-5.6-sol.json",
