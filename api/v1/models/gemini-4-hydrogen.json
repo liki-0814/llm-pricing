@@ -1,0 +1,178 @@
+{
+  "api_version": "v1",
+  "meta": {
+    "updated_at": "2026-12-05",
+    "currency": "USD",
+    "unit": "per_1M_tokens",
+    "unit_label": "USD per 1M tokens",
+    "data_version": "e687fcde1366d3c01b80a524a4a890fc073fdf8ad9cdbc6766ca298a56605227"
+  },
+  "data": {
+    "id": "gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "vendor": "google",
+    "vendor_name": "Google Gemini",
+    "modality": "text",
+    "currency": "USD",
+    "unit": "per_1M_tokens",
+    "pricing": {
+      "input": 1.5,
+      "output": 7.5,
+      "cached_input": 0.075,
+      "cache_write": null
+    },
+    "pricing_status": {
+      "input": "verified",
+      "output": "verified",
+      "cached_input": "verified",
+      "cache_write": "not_listed"
+    },
+    "price_basis": {
+      "type": "official",
+      "reference_model_id": null,
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen"
+      ],
+      "note": "价格依据官方来源；具体分档、促销与地区见计费说明。"
+    },
+    "billing": {
+      "channel": "pay_as_you_go",
+      "price_type": "current",
+      "region": null,
+      "cached_input_type": "implicit",
+      "note": "仅估算记录范围内的 token 与缓存费用，不包含工具、税费或订阅额度结算。"
+    },
+    "off_peak_schedule": null,
+    "has_off_peak": false,
+    "off_peak_pricing": null,
+    "peak_note": null,
+    "context_length": 1048576,
+    "context_length_label": "1M",
+    "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
+    "extra_sources": [
+      "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
+      "https://ai.google.dev/gemini-api/docs/choosing-a-model",
+      "https://ai.google.dev/gemini-api/docs/thinking"
+    ],
+    "last_updated": "2026-12-05",
+    "notes": "Standard 付费档（Stable）。官方定价页 Free Tier 对 Standard/Priority 写 Free of charge；本条只记录付费 Standard 标价，不另造 $0 免费档或新 free-tier 契约。仅支持隐式缓存（Implicit caching only，explicit caching is not supported），故无缓存写入价与存储费。无长上下文分档。Batch/Flex 为标准价 50%（含缓存），Priority 为 1.8×。官方页 Latest update 仅写 November 2026，无精确到日的生效日；本条 last_updated 取首次有可核验官方抓取的日期 2026-12-05（Sage 抓取）。输出价含 thinking tokens。",
+    "reasoning_effort": {
+      "supported": true,
+      "levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "default": "high",
+      "can_disable": null,
+      "status": "partial",
+      "field_status": {
+        "supported": "verified",
+        "levels": "verified",
+        "default": "verified",
+        "can_disable": "unverified"
+      },
+      "note": "thinking_level 取 low/medium/high/xhigh，默认开启且为 high；官方文档未提供关闭选项。",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/thinking",
+        "https://ai.google.dev/gemini-api/docs/choosing-a-model"
+      ]
+    },
+    "limits": {
+      "context_length": 1048576,
+      "max_output_tokens": 65536,
+      "status": "verified",
+      "note": "官方模型页：输入与输出共享 1,048,576 tokens 统一上下文窗口；Max output 65,536（默认同步请求上限）；开启 long decode（background=true）时最多可达 1,048,576 减去输入 tokens。此处按同步上限记录。",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
+        "https://ai.google.dev/gemini-api/docs/thinking"
+      ]
+    },
+    "media_pricing": null,
+    "pricing_tiers": [],
+    "service_tiers": [
+      {
+        "name": "batch",
+        "multiplier": 0.5,
+        "note": "Batch API：官方定价页逐项列出，输入 $0.75、输出 $3.75、缓存 $0.0375，均为标准价 50%。",
+        "multipliers": {
+          "input": 0.5,
+          "output": 0.5,
+          "cached_input": 0.5,
+          "cache_write": 0.5,
+          "implicit_read": 0.5,
+          "explicit_read": 0.5,
+          "explicit_write": 0.5,
+          "explicit_write_1h": 0.5,
+          "explicit_write_12h": null,
+          "storage_per_1M_tokens_hour": 1
+        },
+        "pricing": {},
+        "sources": [
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ]
+      },
+      {
+        "name": "flex",
+        "multiplier": 0.5,
+        "note": "Flex 推理：官方定价页逐项列出，输入 $0.75、输出 $3.75、缓存 $0.0375，均为标准价 50%。",
+        "multipliers": {
+          "input": 0.5,
+          "output": 0.5,
+          "cached_input": 0.5,
+          "cache_write": 0.5,
+          "implicit_read": 0.5,
+          "explicit_read": 0.5,
+          "explicit_write": 0.5,
+          "explicit_write_1h": 0.5,
+          "explicit_write_12h": null,
+          "storage_per_1M_tokens_hour": 1
+        },
+        "pricing": {},
+        "sources": [
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ]
+      },
+      {
+        "name": "priority",
+        "multiplier": 1.8,
+        "note": "Priority 推理：官方定价页逐项列出，输入 $2.70、输出 $13.50、缓存 $0.135，均为标准价 1.8×。",
+        "multipliers": {
+          "input": 1.8,
+          "output": 1.8,
+          "cached_input": 1.8,
+          "cache_write": 1.8,
+          "implicit_read": 1.8,
+          "explicit_read": 1.8,
+          "explicit_write": 1.8,
+          "explicit_write_1h": 1.8,
+          "explicit_write_12h": null,
+          "storage_per_1M_tokens_hour": 1
+        },
+        "pricing": {},
+        "sources": [
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ]
+      }
+    ],
+    "cache_pricing": {
+      "implicit_read": 0.075,
+      "explicit_read": null,
+      "explicit_write": null,
+      "explicit_write_1h": null,
+      "explicit_write_12h": null,
+      "storage_per_1M_tokens_hour": null,
+      "note": "仅隐式缓存：命中价 $0.075，即 pricing.cached_input；官方明确不支持显式缓存，故无显式读写价，也未列缓存存储费。"
+    },
+    "price_schedule": [],
+    "unverified_fields": [
+      "reasoning_effort.can_disable"
+    ],
+    "links": {
+      "self": "models/gemini-4-hydrogen.json",
+      "vendor": "vendors/google.json"
+    }
+  }
+}

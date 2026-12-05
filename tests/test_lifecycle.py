@@ -69,7 +69,12 @@ class LifecycleContract(unittest.TestCase):
         self.assertIsNone(life["timezone"])
         self.assertEqual(life["precision"], "date")
         self.assertEqual(life["routes_to"], "gemini-4-carbon")
-        self.assertFalse(any(x["model_id"] == "gemini-4-carbon" for x in self.data["models"]))
+        carbon = next(x for x in self.data["models"] if x["model_id"] == "gemini-4-carbon")
+        self.assertEqual(carbon["input"], 4.0)
+        self.assertEqual(carbon["output"], 20.0)
+        self.assertEqual(carbon["cached_input"], 0.2)
+        self.assertEqual(carbon["last_updated"], "2026-12-05")
+        self.assertNotIn("lifecycle", carbon)
         api = build_api.model_obj(m)
         self.assertEqual(api["lifecycle"], life)
 
@@ -84,7 +89,7 @@ class LifecycleContract(unittest.TestCase):
     def test_meta_covers_every_model_date(self):
         latest = max(m["last_updated"] for m in self.data["models"])
         self.assertEqual(self.data["meta"]["last_updated"], latest)
-        self.assertEqual(latest, "2026-12-04")
+        self.assertEqual(latest, "2026-12-05")
 
 
 if __name__ == "__main__":
