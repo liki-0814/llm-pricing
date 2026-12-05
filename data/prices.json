@@ -5270,7 +5270,7 @@
         "scope": "endpoint",
         "routes_to": "gemini-4-carbon",
         "conflict": false,
-        "note": "官方只给日期 December 15, 2026，未给时刻和时区。按约定从该日在地球上最早出现的时刻起拒绝估算，即 2026-12-14T10:00Z（UTC+14 的 2026-12-15 0:00）。估算不得使用路由目标的价格；gemini-4-carbon 不入库。",
+        "note": "官方只给日期 December 15, 2026，未给时刻和时区。按约定从该日在地球上最早出现的时刻起拒绝估算，即 2026-12-14T10:00Z（UTC+14 的 2026-12-15 0:00）。估算不得使用路由目标的价格；gemini-4-carbon 已作为独立型号入库，估算仍不得自动改用目标价。",
         "sources": [
           "https://aistudio.google.com/docs/deprecations.md"
         ]
