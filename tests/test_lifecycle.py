@@ -89,7 +89,7 @@ class LifecycleContract(unittest.TestCase):
     def test_meta_covers_every_model_date(self):
         latest = max(m["last_updated"] for m in self.data["models"])
         self.assertEqual(self.data["meta"]["last_updated"], latest)
-        self.assertEqual(latest, "2026-12-05")
+        self.assertEqual(latest, "2026-12-09")
 
 
 if __name__ == "__main__":
