@@ -1,17 +1,17 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-05",
+    "updated_at": "2026-12-09",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "691235a2b505c2a02cb94885b8aea779645d0309788546f3573d27774ef74cbf",
-    "count": 11
+    "data_version": "86b8db2a4c77a1d232de1e1e583fb19a1cb8fddf134cc7cdeeccd8574242bf0e",
+    "count": 12
   },
   "vendor": {
     "slug": "google",
     "name": "Google Gemini",
-    "model_count": 11,
+    "model_count": 12,
     "model_ids": [
       "gemini-4-argon",
       "gemini-4-carbon",
@@ -21,17 +21,19 @@
       "gemini-3.5-flash-lite",
       "gemini-3.1-pro-preview",
       "gemini-nano-banana-2.1",
+      "gemini-nano-banana-3",
       "gemini-3.1-flash-lite-image",
       "gemini-3-pro-image",
       "gemini-omni-1.1-flash"
     ],
     "modality_counts": {
       "text": 7,
-      "image": 3,
+      "image": 4,
       "video": 1
     },
     "source_urls": [
-      "https://ai.google.dev/gemini-api/docs/pricing"
+      "https://ai.google.dev/gemini-api/docs/pricing",
+      "https://aistudio.google.com/docs/models/gemini-nano-banana-3"
     ],
     "links": {
       "self": "vendors/google.json"
@@ -1449,6 +1451,218 @@
       "unverified_fields": [],
       "links": {
         "self": "models/gemini-nano-banana-2.1.json",
+        "vendor": "vendors/google.json"
+      }
+    },
+    {
+      "id": "gemini-nano-banana-3",
+      "name": "Gemini Nano Banana 3",
+      "vendor": "google",
+      "vendor_name": "Google Gemini",
+      "modality": "image",
+      "currency": "USD",
+      "unit": "see_media_pricing",
+      "pricing": {
+        "input": null,
+        "output": null,
+        "cached_input": null,
+        "cache_write": null
+      },
+      "pricing_status": {
+        "input": "not_applicable",
+        "output": "not_applicable",
+        "cached_input": "not_applicable",
+        "cache_write": "not_applicable"
+      },
+      "price_basis": {
+        "type": "official",
+        "reference_model_id": null,
+        "sources": [
+          "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+          "https://aistudio.google.com/docs/pricing"
+        ],
+        "note": "价格依据官方来源，美元；图像/视频价格见 media_pricing 的结构化字段。"
+      },
+      "billing": {
+        "channel": "pay_as_you_go",
+        "price_type": "list",
+        "region": null,
+        "cached_input_type": "unspecified",
+        "note": "仅记录官方公布的按量付费标价，不含工具、税费、免费额度或订阅额度结算。"
+      },
+      "off_peak_schedule": null,
+      "has_off_peak": false,
+      "off_peak_pricing": null,
+      "peak_note": null,
+      "context_length": null,
+      "context_length_label": null,
+      "source_url": "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+      "extra_sources": [
+        "https://aistudio.google.com/docs/pricing"
+      ],
+      "last_updated": "2026-12-09",
+      "notes": "Token 计价并给出等价单张价：1K（1120 token）$0.0336、2K（1680）$0.0504、4K（3780）$0.113、8K（11340）$0.3402；Batch 为半价。联网检索 grounding 每月 5000 次免费，之后 $14/千次。官方 model code 为 gemini-nano-banana-3，与 gemini-nano-banana-2.1 分列。",
+      "reasoning_effort": {
+        "supported": false,
+        "levels": null,
+        "default": null,
+        "can_disable": null,
+        "status": "not_applicable",
+        "field_status": {
+          "supported": "not_applicable",
+          "levels": "not_applicable",
+          "default": "not_applicable",
+          "can_disable": "not_applicable"
+        },
+        "note": "Not applicable: image generation model.",
+        "sources": [
+          "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+          "https://aistudio.google.com/docs/pricing"
+        ]
+      },
+      "limits": {
+        "context_length": null,
+        "max_output_tokens": null,
+        "status": "not_applicable",
+        "note": "Not applicable: image generation model (no token context window).",
+        "sources": [
+          "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+          "https://aistudio.google.com/docs/pricing"
+        ]
+      },
+      "media_pricing": {
+        "output_kind": "image",
+        "billing_methods": [
+          "token",
+          "per_image"
+        ],
+        "token_pricing": {
+          "unit": "per_1M_tokens",
+          "standard": {
+            "text_input": 1.5,
+            "text_cached_input": null,
+            "text_output": 7.5,
+            "image_input": 1.5,
+            "image_cached_input": null,
+            "image_output": 30,
+            "video_input": 1.5,
+            "video_output": null,
+            "audio_input": null
+          },
+          "batch": {
+            "text_input": 0.75,
+            "text_cached_input": null,
+            "text_output": 3.75,
+            "image_input": 0.75,
+            "image_cached_input": null,
+            "image_output": 15,
+            "video_input": 0.75,
+            "video_output": null,
+            "audio_input": null
+          },
+          "priority": null
+        },
+        "image_prices": [
+          {
+            "tier": "standard",
+            "size": "1k",
+            "quality": null,
+            "price": 0.0336,
+            "tokens": 1120,
+            "basis": "token_equivalent",
+            "note": null
+          },
+          {
+            "tier": "standard",
+            "size": "2k",
+            "quality": null,
+            "price": 0.0504,
+            "tokens": 1680,
+            "basis": "token_equivalent",
+            "note": null
+          },
+          {
+            "tier": "standard",
+            "size": "4k",
+            "quality": null,
+            "price": 0.113,
+            "tokens": 3780,
+            "basis": "token_equivalent",
+            "note": null
+          },
+          {
+            "tier": "standard",
+            "size": "8k",
+            "quality": null,
+            "price": 0.3402,
+            "tokens": 11340,
+            "basis": "token_equivalent",
+            "note": null
+          },
+          {
+            "tier": "batch",
+            "size": "1k",
+            "quality": null,
+            "price": 0.0168,
+            "tokens": 1120,
+            "basis": "token_equivalent",
+            "note": null
+          },
+          {
+            "tier": "batch",
+            "size": "2k",
+            "quality": null,
+            "price": 0.0252,
+            "tokens": 1680,
+            "basis": "token_equivalent",
+            "note": null
+          },
+          {
+            "tier": "batch",
+            "size": "4k",
+            "quality": null,
+            "price": 0.0567,
+            "tokens": 3780,
+            "basis": "token_equivalent",
+            "note": null
+          },
+          {
+            "tier": "batch",
+            "size": "8k",
+            "quality": null,
+            "price": 0.1701,
+            "tokens": 11340,
+            "basis": "token_equivalent",
+            "note": null
+          }
+        ],
+        "video_prices": [],
+        "input_image_price": null,
+        "input_image_price_batch": null,
+        "batch_supported": true,
+        "promotion": null,
+        "billing_note": "输入价对文本/图像/视频相同；文本与思考输出 $7.50（Batch $3.75）。官方给出的单张价为 token 价的等价值，含 8K（8192x8192px，11340 tokens）。Grounding：每月 5000 次免费（与 Gemini 3 及更新模型共享），之后 $14/千次。",
+        "sources": [
+          "https://aistudio.google.com/docs/models/gemini-nano-banana-3",
+          "https://aistudio.google.com/docs/pricing"
+        ],
+        "price_schedule": []
+      },
+      "pricing_tiers": [],
+      "service_tiers": [],
+      "cache_pricing": {
+        "implicit_read": null,
+        "explicit_read": null,
+        "explicit_write": null,
+        "explicit_write_1h": null,
+        "explicit_write_12h": null,
+        "storage_per_1M_tokens_hour": null,
+        "note": null
+      },
+      "price_schedule": [],
+      "unverified_fields": [],
+      "links": {
+        "self": "models/gemini-nano-banana-3.json",
         "vendor": "vendors/google.json"
       }
     },

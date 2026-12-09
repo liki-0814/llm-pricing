@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-05",
+    "updated_at": "2026-12-09",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "691235a2b505c2a02cb94885b8aea779645d0309788546f3573d27774ef74cbf",
+    "data_version": "86b8db2a4c77a1d232de1e1e583fb19a1cb8fddf134cc7cdeeccd8574242bf0e",
     "count": 3
   },
   "data": [
@@ -88,12 +88,13 @@
     {
       "name": "image",
       "label": "图像生成",
-      "model_count": 12,
+      "model_count": 13,
       "model_ids": [
         "gpt-image-2.5-flare",
         "gpt-image-2.5-sunburst",
         "grok-imagine-image-2.0",
         "gemini-nano-banana-2.1",
+        "gemini-nano-banana-3",
         "gemini-3.1-flash-lite-image",
         "gemini-3-pro-image",
         "qwen-image-3.0-pro",
