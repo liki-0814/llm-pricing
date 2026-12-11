@@ -267,14 +267,14 @@ class MediaScheduleTests(unittest.TestCase):
         mp = self.omni()['media_pricing']
         self.assertEqual(mp['token_pricing']['standard']['video_output'], 17.5)
         e, = mp['price_schedule']
-        self.assertEqual((e['kind'], e['effective_from'], e['token_pricing']['standard']), ('scheduled_decrease', '2026-12-03', {'video_output': 12}))
+        self.assertEqual((e['kind'], e['effective_from'], e['token_pricing']['standard']), ('scheduled_decrease', '2026-12-10', {'video_output': 12}))
         api = build_api.build(self.data)['models/gemini-omni-1.1-flash.json']['data']['media_pricing']
         self.assertEqual(api['price_schedule'][0]['token_pricing']['standard'], {'video_output': 12})
         self.assertEqual(build_api.build(self.data)['models/grok-imagine-video-1.5.json']['data']['media_pricing']['price_schedule'], [])
 
     def test_schedule_overlay_by_date(self):
         mp = self.omni()['media_pricing']
-        before, after = build_api.apply_media_schedule(mp, '2026-12-02'), build_api.apply_media_schedule(mp, '2026-12-03')
+        before, after = build_api.apply_media_schedule(mp, '2026-12-09'), build_api.apply_media_schedule(mp, '2026-12-10')
         self.assertEqual(before['token_pricing']['standard']['video_output'], 17.5)
         self.assertEqual(after['token_pricing']['standard']['video_output'], 12)
         self.assertEqual({k: v for k, v in after['token_pricing']['standard'].items() if k != 'video_output'},
