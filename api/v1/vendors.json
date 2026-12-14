@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-09",
+    "updated_at": "2026-12-14",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "bd45c7aa4ffe790cd04347789fea8b7e2396f4509027514b99affecb01c6dd58",
+    "data_version": "7fc434e22787ec0670df58999d2a613e7b236df878174058f78ca7d30df148b6",
     "count": 9
   },
   "data": [
@@ -32,11 +32,12 @@
     {
       "slug": "openai",
       "name": "OpenAI",
-      "model_count": 11,
+      "model_count": 12,
       "model_ids": [
         "gpt-5.6-sol",
         "gpt-5.6-terra",
         "gpt-5.6-luna",
+        "gpt-6.3-astra",
         "gpt-6-astra",
         "gpt-6-sol",
         "gpt-6-luna",
@@ -47,7 +48,7 @@
         "gpt-image-2.5-sunburst"
       ],
       "modality_counts": {
-        "text": 9,
+        "text": 10,
         "image": 2,
         "video": 0
       },
