@@ -1,14 +1,14 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-09",
+    "updated_at": "2026-12-14",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "bd45c7aa4ffe790cd04347789fea8b7e2396f4509027514b99affecb01c6dd58",
-    "count": 77,
+    "data_version": "cc0bb05664db8446c5e3f341b372fcff99daf29451e6664a17e0c7e9e8776ef2",
+    "count": 80,
     "modality_counts": {
-      "text": 55,
+      "text": 58,
       "image": 13,
       "video": 9
     }
@@ -790,13 +790,43 @@
           "self": "models/glm-image.json",
           "vendor": "vendors/zhipu.json"
         }
+      },
+      {
+        "id": "gpt-6.3-astra",
+        "name": "GPT-6.3 Astra",
+        "vendor": "openai",
+        "modality": "text",
+        "links": {
+          "self": "models/gpt-6.3-astra.json",
+          "vendor": "vendors/openai.json"
+        }
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "name": "GPT-6.2 Astra",
+        "vendor": "openai",
+        "modality": "text",
+        "links": {
+          "self": "models/gpt-6.2-astra.json",
+          "vendor": "vendors/openai.json"
+        }
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "name": "GPT-6.2 Sol",
+        "vendor": "openai",
+        "modality": "text",
+        "links": {
+          "self": "models/gpt-6.2-sol.json",
+          "vendor": "vendors/openai.json"
+        }
       }
     ],
     "modalities": [
       {
         "name": "text",
         "label": "文本生成（token 计价）",
-        "model_count": 55,
+        "model_count": 58,
         "model_ids": [
           "deepseek-flash",
           "deepseek-v4-pro",
@@ -852,7 +882,10 @@
           "minimax-m3.1-flash",
           "kimi-for-coding",
           "grok-4.7",
-          "grok-4.7-build-fast"
+          "grok-4.7-build-fast",
+          "gpt-6.3-astra",
+          "gpt-6.2-astra",
+          "gpt-6.2-sol"
         ],
         "vendors": [
           "deepseek",
