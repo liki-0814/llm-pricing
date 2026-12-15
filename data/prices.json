@@ -6356,7 +6356,7 @@
       "context_length": "1,000,000 tokens",
       "context_tokens": 1000000,
       "source_url": "https://platform.minimax.io/docs/pricing/overview",
-      "notes": "API 模型名 MiniMax-M4-Highspeed。官方型号页：MiniMax-M4 的高速版本，性能相同，输出速度约 2–3 倍，仅按量付费。按量价：输入 $1.60 / 输出 $6.20 / 缓存读取 $0.10（每百万 tokens）。官方定价页未列缓存写入价，不编造。上下文窗口沿用同系列 MiniMax-M4 的 1,000,000 tokens，高速版页面未另给窗口。最大输出官方页未给出精确上限，列入未核实。快照日 2026-12-15，取本次可核抓取日。",
+      "notes": "API 模型名 MiniMax-M4-Highspeed。官方型号页：MiniMax-M4 的高速版本，性能相同，输出速度约 2–3 倍，仅按量付费。按量价：输入 $1.60 / 输出 $6.20 / 缓存读取 $0.10（每百万 tokens）。官方定价页未列缓存写入价，不编造。官方 text-generation 表中 MiniMax-M4-Highspeed 这一行的 Context Window 为 1,000,000。最大输出官方页未给出精确上限，列入未核实。快照日 2026-12-15，取本次可核抓取日。",
       "unverified_fields": [
         "limits.max_output_tokens",
         "reasoning_effort.supported",
