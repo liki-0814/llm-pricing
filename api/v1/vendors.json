@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-15",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "7fc434e22787ec0670df58999d2a613e7b236df878174058f78ca7d30df148b6",
+    "data_version": "eaea3b519c1ae28536fd9383f2adb263c7b37d676b378ba2e84b95425fe31025",
     "count": 9
   },
   "data": [
@@ -204,8 +204,9 @@
     {
       "slug": "minimax",
       "name": "MiniMax",
-      "model_count": 8,
+      "model_count": 9,
       "model_ids": [
+        "minimax-m4-highspeed",
         "minimax-m4",
         "minimax-m3",
         "minimax-m3.1-flash",
@@ -216,11 +217,12 @@
         "minimax-image-01"
       ],
       "modality_counts": {
-        "text": 3,
+        "text": 4,
         "image": 1,
         "video": 4
       },
       "source_urls": [
+        "https://platform.minimax.io/docs/pricing/overview",
         "https://platform.minimax.io/docs/guides/pricing-paygo"
       ],
       "links": {
