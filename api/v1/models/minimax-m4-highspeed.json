@@ -1,0 +1,109 @@
+{
+  "api_version": "v1",
+  "meta": {
+    "updated_at": "2026-12-15",
+    "currency": "USD",
+    "unit": "per_1M_tokens",
+    "unit_label": "USD per 1M tokens",
+    "data_version": "f3659ca637dbc746eb94dfb14cf3d3001b3c938cf5f465290d5bc8574b92f3fc"
+  },
+  "data": {
+    "id": "minimax-m4-highspeed",
+    "name": "MiniMax-M4-Highspeed",
+    "vendor": "minimax",
+    "vendor_name": "MiniMax",
+    "modality": "text",
+    "currency": "USD",
+    "unit": "per_1M_tokens",
+    "pricing": {
+      "input": 1.6,
+      "output": 6.2,
+      "cached_input": 0.1,
+      "cache_write": null
+    },
+    "pricing_status": {
+      "input": "verified",
+      "output": "verified",
+      "cached_input": "verified",
+      "cache_write": "not_listed"
+    },
+    "price_basis": {
+      "type": "official",
+      "reference_model_id": null,
+      "sources": [
+        "https://platform.minimax.io/docs/pricing/overview",
+        "https://platform.minimax.io/docs/faq/models"
+      ],
+      "note": "价格依据 MiniMax 官方按量定价页；型号说明见官方型号页。"
+    },
+    "billing": {
+      "channel": "pay_as_you_go",
+      "price_type": "current",
+      "region": null,
+      "cached_input_type": "unspecified",
+      "note": "仅估算记录范围内的 token 与缓存费用，不包含工具、税费或订阅额度结算。"
+    },
+    "off_peak_schedule": null,
+    "has_off_peak": false,
+    "off_peak_pricing": null,
+    "peak_note": null,
+    "context_length": 1000000,
+    "context_length_label": "1,000,000 tokens",
+    "source_url": "https://platform.minimax.io/docs/pricing/overview",
+    "extra_sources": [
+      "https://platform.minimax.io/docs/guides/text-generation"
+    ],
+    "last_updated": "2026-12-15",
+    "notes": "API 模型名 MiniMax-M4-Highspeed。官方型号页：MiniMax-M4 的高速版本，性能相同，输出速度约 2–3 倍，仅按量付费。按量价：输入 $1.60 / 输出 $6.20 / 缓存读取 $0.10（每百万 tokens）。官方定价页未列缓存写入价，不编造。官方 text-generation 表中 MiniMax-M4-Highspeed 这一行的 Context Window 为 1,000,000。最大输出官方页未给出精确上限，列入未核实。快照日 2026-12-15，取本次可核抓取日。",
+    "reasoning_effort": {
+      "supported": null,
+      "levels": null,
+      "default": null,
+      "can_disable": null,
+      "status": "unverified",
+      "field_status": {
+        "supported": "unverified",
+        "levels": "unverified",
+        "default": "unverified",
+        "can_disable": "unverified"
+      },
+      "note": "官方写 MiniMax-M4-Highspeed 与 MiniMax-M4 性能相同，但未单独列出高速版的 reasoning_effort。不把 M4 的档位抄成高速版已核实字段。",
+      "sources": [
+        "https://platform.minimax.io/docs/faq/models"
+      ]
+    },
+    "limits": {
+      "context_length": 1000000,
+      "max_output_tokens": null,
+      "status": "partial",
+      "note": "官方 text-generation 页：Context Window 1,000,000。最大输出未在官方定价页或该调用页列出，不编造。",
+      "sources": [
+        "https://platform.minimax.io/docs/guides/text-generation"
+      ]
+    },
+    "media_pricing": null,
+    "pricing_tiers": [],
+    "service_tiers": [],
+    "cache_pricing": {
+      "implicit_read": null,
+      "explicit_read": null,
+      "explicit_write": null,
+      "explicit_write_1h": null,
+      "explicit_write_12h": null,
+      "storage_per_1M_tokens_hour": null,
+      "note": "缓存读取价即 pricing.cached_input；官方按量价页未列缓存写入价，不编造。"
+    },
+    "price_schedule": [],
+    "unverified_fields": [
+      "limits.max_output_tokens",
+      "reasoning_effort.supported",
+      "reasoning_effort.levels",
+      "reasoning_effort.default",
+      "reasoning_effort.can_disable"
+    ],
+    "links": {
+      "self": "models/minimax-m4-highspeed.json",
+      "vendor": "vendors/minimax.json"
+    }
+  }
+}
