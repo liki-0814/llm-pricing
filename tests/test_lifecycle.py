@@ -63,9 +63,10 @@ class LifecycleContract(unittest.TestCase):
         self.assertEqual(m["cached_input"], 0.2)
         self.assertEqual(m["last_updated"], "2026-12-01")
         life = m["lifecycle"]
-        self.assertEqual(life["status"], "scheduled")
+        self.assertEqual(life["status"], "retired")
         self.assertEqual(life["retirement_date"], "2026-12-15")
         self.assertIsNone(life["retired_at"])
+        self.assertEqual(life["observed_at"], "2026-12-17T00:38:16Z")
         self.assertIsNone(life["timezone"])
         self.assertEqual(life["precision"], "date")
         self.assertEqual(life["routes_to"], "gemini-4-carbon")
@@ -82,14 +83,24 @@ class LifecycleContract(unittest.TestCase):
         self.assertFalse(self.invalid("gemini-4-argon", lambda m: None))
         self.assertTrue(self.invalid("gemini-4-argon", lambda m: m["lifecycle"].update(routes_to="gemini-4-argon")))
 
-    def test_date_only_scheduled_must_not_invent_instant(self):
-        self.assertTrue(self.invalid("gemini-4-argon", lambda m: m["lifecycle"].update(retired_at="2026-12-15T00:00:00Z")))
-        self.assertTrue(self.invalid("gemini-4-argon", lambda m: m["lifecycle"].update(timezone="UTC")))
+    def test_date_only_scheduled_and_retired_must_not_invent_instant(self):
+        self.assertTrue(self.invalid("gemini-4-argon", lambda m: m["lifecycle"].update(observed_at=None)))
+        self.assertTrue(self.invalid("gemini-4-argon", lambda m: m["lifecycle"].update(status="scheduled", observed_at=None, retired_at="2026-12-15T00:00:00Z")))
+        self.assertTrue(self.invalid("gemini-4-argon", lambda m: m["lifecycle"].update(status="scheduled", observed_at=None, timezone="UTC")))
+
+    def test_minimax_h3_max_1080p_tier(self):
+        m = self.model("minimax-h3-max")
+        self.assertEqual(m["last_updated"], "2026-12-17")
+        rows = {r["resolution"]: r for r in m["media_pricing"]["video_prices"]}
+        self.assertEqual(rows["1080p"]["price_per_second"], 0.16)
+        self.assertEqual(rows["1080p"]["input_video_price_per_second"], 0.143)
+        self.assertEqual(rows["768p"]["price_per_second"], 0.08)
+        self.assertEqual(rows["480p"]["price_per_second"], 0.05)
 
     def test_meta_covers_every_model_date(self):
         latest = max(m["last_updated"] for m in self.data["models"])
         self.assertEqual(self.data["meta"]["last_updated"], latest)
-        self.assertEqual(latest, "2026-12-15")
+        self.assertEqual(latest, "2026-12-17")
 
 
 if __name__ == "__main__":

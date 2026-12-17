@@ -121,6 +121,11 @@ test('published snapshots estimate on their verification date and reject earlier
     // Noon UTC is outside the recorded peak windows. An explicit holiday flag
     // also keeps this smoke test independent of which weekday a snapshot uses.
     const at = m.last_updated + 'T12:00:00Z';
+    if (m.lifecycle && m.lifecycle.status === 'retired' && !m.lifecycle.retired_at) {
+      assert.throws(() => estimate(m,usage(1000,100),{at, isChineseHoliday:false}),
+        e => e.code === 'MODEL_RETIRED',m.id);
+      continue;
+    }
     const r = estimate(m,usage(1000,100),{at, isChineseHoliday:false});
     assert.ok(Number.isFinite(r.total) && r.total > 0,m.id);
     assert.equal(r.model_id,m.id);
