@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-15",
+    "updated_at": "2026-12-17",
     "currency": "USD",
     "unit": "see_media_pricing",
     "unit_label": "USD; see each model's media_pricing (per image / per second of video / per 1M tokens)",
-    "data_version": "f3659ca637dbc746eb94dfb14cf3d3001b3c938cf5f465290d5bc8574b92f3fc",
+    "data_version": "ff18a056b1f414f51cbe17e09897db7508fab8eb58ad88c3c496be122ef3ca61",
     "count": 9
   },
   "modality": {
@@ -1258,7 +1258,7 @@
         "type": "official",
         "reference_model_id": null,
         "sources": [
-          "https://platform.minimax.io/docs/guides/pricing-paygo"
+          "https://platform.minimax.io/docs/pricing/overview"
         ],
         "note": "价格依据官方来源，美元；图像/视频价格见 media_pricing 的结构化字段。"
       },
@@ -1275,10 +1275,10 @@
       "peak_note": null,
       "context_length": null,
       "context_length_label": null,
-      "source_url": "https://platform.minimax.io/docs/guides/pricing-paygo",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview",
       "extra_sources": [],
-      "last_updated": "2026-10-29",
-      "notes": "按秒计价：768P 输出 $0.08、输入视频 $0.143；480P 输出 $0.05、输入视频 $0.0553；输入图片 $0.074/张（每个任务前 2 张免费）。属官方“扩展模型”（Extended Models）。",
+      "last_updated": "2026-12-17",
+      "notes": "按秒计价：1080P 输出 $0.16、输入视频 $0.143；768P 输出 $0.08、输入视频 $0.143；480P 输出 $0.05、输入视频 $0.0553；输入图片 $0.074/张（每个任务前 2 张免费）。属官方“扩展模型”（Extended Models）。",
       "reasoning_effort": {
         "supported": false,
         "levels": null,
@@ -1293,7 +1293,7 @@
         },
         "note": "Not applicable: video generation model.",
         "sources": [
-          "https://platform.minimax.io/docs/guides/pricing-paygo"
+          "https://platform.minimax.io/docs/pricing/overview"
         ]
       },
       "limits": {
@@ -1302,7 +1302,7 @@
         "status": "not_applicable",
         "note": "Not applicable: video generation model (no token context window).",
         "sources": [
-          "https://platform.minimax.io/docs/guides/pricing-paygo"
+          "https://platform.minimax.io/docs/pricing/overview"
         ]
       },
       "media_pricing": {
@@ -1313,6 +1313,16 @@
         "token_pricing": null,
         "image_prices": [],
         "video_prices": [
+          {
+            "tier": "standard",
+            "resolution": "1080p",
+            "audio": "any",
+            "price_per_second": 0.16,
+            "tokens_per_second": null,
+            "input_video_price_per_second": 0.143,
+            "basis": "listed",
+            "note": null
+          },
           {
             "tier": "standard",
             "resolution": "768p",
@@ -1340,7 +1350,7 @@
         "promotion": null,
         "billing_note": "输入音频免费；同一模型与分辨率在文生视频、图生视频、首尾帧、参考图任务中价格相同；官方价格表不区分输出是否含音频。每个任务前 2 张输入图片免费，超出部分按 input_image_price 计价。",
         "sources": [
-          "https://platform.minimax.io/docs/guides/pricing-paygo"
+          "https://platform.minimax.io/docs/pricing/overview"
         ],
         "price_schedule": []
       },
