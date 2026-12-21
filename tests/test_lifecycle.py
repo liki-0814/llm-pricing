@@ -100,8 +100,24 @@ class LifecycleContract(unittest.TestCase):
     def test_meta_covers_every_model_date(self):
         latest = max(m["last_updated"] for m in self.data["models"])
         self.assertEqual(self.data["meta"]["last_updated"], latest)
-        self.assertEqual(latest, "2026-12-17")
+        self.assertEqual(latest, "2026-12-21")
 
+
+    def test_gemini_helium_and_gemini_display_renames(self):
+        helium = self.model("gemini-helium")
+        self.assertEqual(helium["id"], "m80")
+        self.assertEqual(helium["model"], "Gemini Helium")
+        self.assertEqual((helium["input"], helium["output"], helium["cached_input"]), (1.5, 7.5, 0.075))
+        self.assertEqual(helium["reasoning_effort"]["levels"], ["minimal", "low", "medium", "high", "xhigh"])
+        self.assertEqual(helium["reasoning_effort"]["default"], "high")
+        self.assertEqual(helium["last_updated"], "2026-12-21")
+        for mid, expected_name in [
+            ("gemini-4-carbon", "Gemini Carbon"),
+            ("gemini-4-neon", "Gemini Neon"),
+            ("gemini-4-hydrogen", "Gemini Hydrogen"),
+        ]:
+            self.assertEqual(self.model(mid)["model"], expected_name)
+            self.assertEqual(self.model(mid)["last_updated"], "2026-12-05")
 
 if __name__ == "__main__":
     unittest.main()
