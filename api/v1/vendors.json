@@ -1,11 +1,11 @@
 {
   "api_version": "v1",
   "meta": {
-    "updated_at": "2026-12-17",
+    "updated_at": "2026-12-21",
     "currency": "USD",
     "unit": "per_1M_tokens",
     "unit_label": "USD per 1M tokens",
-    "data_version": "ff18a056b1f414f51cbe17e09897db7508fab8eb58ad88c3c496be122ef3ca61",
+    "data_version": "e3b45ea3e7ebab4e0629c317bc265760167c8f9bc47c4d7ff0294fa7e17d4411",
     "count": 9
   },
   "data": [
@@ -174,11 +174,12 @@
     {
       "slug": "google",
       "name": "Google Gemini",
-      "model_count": 12,
+      "model_count": 13,
       "model_ids": [
         "gemini-4-argon",
         "gemini-4-carbon",
         "gemini-4-neon",
+        "gemini-helium",
         "gemini-4-hydrogen",
         "gemini-3.8-flash",
         "gemini-3.5-flash-lite",
@@ -190,12 +191,13 @@
         "gemini-omni-1.1-flash"
       ],
       "modality_counts": {
-        "text": 7,
+        "text": 8,
         "image": 4,
         "video": 1
       },
       "source_urls": [
-        "https://ai.google.dev/gemini-api/docs/pricing"
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://aistudio.google.com/docs/pricing"
       ],
       "links": {
         "self": "vendors/google.json"
